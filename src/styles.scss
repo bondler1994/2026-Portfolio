@@ -1,0 +1,82 @@
+/* ===== Design tokens：primitive → semantic ===== */
+:root {
+  --blue-500: #4f6bff; /* 原 #3347ff，調亮讓黑字對比達 4.6:1（WCAG AA） */
+  --lime-400: #ccf33a;
+  --ink-950: #0a0a0a;
+  --paper-50: #f4f4f0;
+
+  --bg: var(--blue-500);
+  --fg: var(--ink-950);
+  --inverse: var(--paper-50);
+  --line: rgb(10 10 10 / .35);
+
+  --font-sans: 'Inter Tight', 'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --gutter: clamp(1rem, 3.5vw, 3rem);
+  --maxw: 1600px;
+  --ease: cubic-bezier(.76, 0, .24, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; font-weight: 600; }
+p { margin: 0; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+
+/* 自訂游標啟用後隱藏原生游標（只在有滑鼠的裝置，由 Cursor 元件加上 class） */
+html.custom-cursor, html.custom-cursor * { cursor: none !important; }
+
+::selection { background: var(--fg); color: var(--lime-400); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+/* 共用字級 */
+.huge {
+  font-size: clamp(2rem, 4.7vw, 6rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ===== 換頁：新頁面由下往上整片蓋過去（View Transitions API） ===== */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  animation: page-wipe .9s var(--ease) both;
+}
+@keyframes page-wipe {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* 有滑鼠的裝置改用自訂捲軸（components/scrollbar），隱藏系統捲軸；觸控裝置維持原本 */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-scrollbar { scrollbar-width: none; }
+  html.custom-scrollbar::-webkit-scrollbar { display: none; }
+}
