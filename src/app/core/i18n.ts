@@ -55,6 +55,8 @@ const UI = {
     en: 'Client work. Screens are recreated or redacted with sample data to protect confidential information.',
     zh: '公司專案：畫面已改用假資料重建或遮蔽，保護機密資訊。',
   },
+  'detail.enlarge': { en: 'View larger', zh: '放大檢視' },
+  'detail.close': { en: 'Close', zh: '關閉' },
   'detail.allWork': { en: 'All work', zh: '全部作品' },
   'detail.next': { en: 'Next', zh: '下一個' },
   'detail.notFound': { en: 'Project not found', zh: '找不到這個作品' },

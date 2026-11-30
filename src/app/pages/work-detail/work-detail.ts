@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, DOCUMENT, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -14,6 +14,7 @@ import { revealOnScroll, useScrollMotion } from '../../core/scroll-motion';
 @Component({
   selector: 'app-work-detail',
   imports: [RouterLink, Media, Scramble],
+  host: { '(document:keydown.escape)': 'close()' },
   templateUrl: './work-detail.html',
   styleUrl: './work-detail.scss',
 })
@@ -29,8 +30,15 @@ export class WorkDetail {
 
   protected readonly project = computed(() => findProject(this.slug()));
 
-  /** 所有錄影排成左右錯落的拼貼 */
+  /** 所有錄影，置中一支接一支排列 */
   protected readonly collage = computed<ProjectMedia[]>(() => this.project()?.media ?? []);
+
+  /** 目前放大檢視的錄影（null = 沒有開啟） */
+  protected readonly zoomed = signal<ProjectMedia | null>(null);
+  private readonly doc = inject(DOCUMENT);
+  private readonly closeBtn = viewChild<ElementRef<HTMLButtonElement>>('closeBtn');
+  /** 關閉後把焦點還給原本點的那個按鈕（鍵盤使用者才不會迷路） */
+  private opener: HTMLElement | null = null;
 
   protected readonly next = computed(() => {
     const i = PROJECTS.findIndex((p) => p.slug === this.slug());
@@ -45,27 +53,11 @@ export class WorkDetail {
       this.meta.updateTag({ name: 'description', content: this.i18n.tr(p.summary) });
     });
 
+    // 放大檢視一出現在畫面上，就把焦點移到關閉按鈕（鍵盤和螢幕閱讀器使用者需要）
+    effect(() => this.closeBtn()?.nativeElement.focus());
+
     useScrollMotion(({ gsap, root }) => {
-      // 視差：data-speed 越大，捲動時移動得越快，造成前後景的層次
-      root.querySelectorAll<HTMLElement>('[data-speed]').forEach((el) => {
-        const speed = Number(el.dataset['speed'] ?? 0);
-        gsap.fromTo(
-          el,
-          { y: () => speed * window.innerHeight * 0.12 },
-          {
-            y: () => -speed * window.innerHeight * 0.12,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      });
-      // 作品圖：捲到時從下往上浮現並淡入（視差加在外層 figure，這裡動內層，兩者不衝突）
+      // 作品錄影：捲到時從下往上浮現並淡入
       root.querySelectorAll<HTMLElement>('.collage__item').forEach((item) => {
         const media = item.querySelector('app-media');
         if (!media) return;
@@ -81,8 +73,17 @@ export class WorkDetail {
     });
   }
 
-  /** 拼貼的速度：左欄慢、右欄快 */
-  protected speed(i: number): number {
-    return i % 2 === 0 ? 0.4 : 1.2;
+  protected open(m: ProjectMedia, ev: Event): void {
+    this.opener = ev.currentTarget as HTMLElement;
+    this.zoomed.set(m);
+    // 鎖住背景捲動，焦點移到關閉按鈕
+    this.doc.documentElement.classList.add('lightbox-open');
+  }
+
+  protected close(): void {
+    if (!this.zoomed()) return;
+    this.zoomed.set(null);
+    this.doc.documentElement.classList.remove('lightbox-open');
+    this.opener?.focus();
   }
 }

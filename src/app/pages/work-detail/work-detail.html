@@ -14,10 +14,13 @@
     </dl>
 
     <section class="collage container" aria-label="Demos">
-      @for (m of collage(); track m.src; let i = $index) {
-        <figure class="collage__item" [class.collage__item--right]="i % 2 === 1"
-                [class.collage__item--laptop]="m.device === 'laptop'" [attr.data-speed]="speed(i)">
-          <app-media [media]="m" />
+      @for (m of collage(); track m.src) {
+        <figure class="collage__item" [class.collage__item--laptop]="m.device === 'laptop'">
+          <button type="button" class="collage__open" (click)="open(m, $event)"
+                  [attr.aria-label]="i18n.t('detail.enlarge') + '：' + i18n.tr(m.alt)">
+            <app-media [media]="m" />
+            <span class="collage__hint label" aria-hidden="true">{{ i18n.t('detail.enlarge') }} +</span>
+          </button>
           <figcaption>
             <span class="collage__cap">{{ m.caption ? i18n.tr(m.caption) : i18n.tr(p.title) }}</span>
             <span class="label">{{ i18n.tr(m.alt) }}</span>
@@ -74,4 +77,14 @@
     <h1 class="huge">{{ i18n.t('detail.notFound') }}</h1>
     <a routerLink="/work" class="label">{{ i18n.t('detail.back') }}</a>
   </section>
+}
+
+<!-- 放大檢視：點作品錄影開啟，點遮罩、✕ 或 Esc 關閉 -->
+@if (zoomed(); as z) {
+  <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="i18n.tr(z.alt)" (click)="close()">
+    <button #closeBtn type="button" class="lightbox__close" (click)="close()" [attr.aria-label]="i18n.t('detail.close')">✕</button>
+    <div class="lightbox__stage" [class.lightbox__stage--laptop]="z.device === 'laptop'" (click)="$event.stopPropagation()">
+      <app-media [media]="z" />
+    </div>
+  </div>
 }

@@ -80,3 +80,7 @@ html.custom-cursor, html.custom-cursor * { cursor: none !important; }
   html.custom-scrollbar { scrollbar-width: none; }
   html.custom-scrollbar::-webkit-scrollbar { display: none; }
 }
+
+/* 放大檢視開啟時鎖住背景捲動 */
+html.lightbox-open { overflow: hidden; }
+html.lightbox-open app-scrollbar { opacity: 0 !important; pointer-events: none !important; }
