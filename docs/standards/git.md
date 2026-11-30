@@ -9,8 +9,11 @@ git config --global alias.st status
 git config --global alias.co checkout
 git config --global alias.br branch
 git config --global alias.ft fetch
-git config --global alias.cm '!f() { git commit -m "$*"; }; f'
+git config --global alias.cm '!f() { git commit -m "$*"; }; f'      # Git Bash
+git config --global alias.cm '!f() { git commit -m \"$*\"; }; f'    # PowerShell（雙引號要加 \）
 ```
+
+設完用 `git config --global alias.cm` 檢查，要看到 `"$*"` 有雙引號。PowerShell 傳參數給外部程式時會吃掉雙引號，沒加 `\` 的話，訊息會被空格拆開，後面的字被當成檔名，出現 `pathspec ... did not match` 錯誤。
 
 `git cm` 會把後面所有文字當成 commit 訊息，不用加引號：
 
@@ -58,3 +61,11 @@ git push -u origin main
 ## 5. 不加 AI 浮水印
 
 AI 協作產出的任何東西（commit、PR、程式碼註解、文件、圖片、影片）都不加 AI 署名或浮水印，例如 `Co-Authored-By: Claude`、`Generated with Claude Code`。
+
+## 6. 修正已經 push 的錯誤（業界做法）
+
+已經分享出去的紀錄不改，用「新增一個 commit」去修正。
+
+- 檔案不小心上傳：`git rm --cached <檔案>`，加進 `.gitignore`，再 commit、push。電腦上的檔案會保留。
+- 不用 `git push --force`：它會覆蓋遠端紀錄，別人的紀錄會對不上。只有「自己一個人、還沒分享」的分支才考慮。
+- 要撤銷某個 commit 的內容，用 `git revert <commit>`，它會產生一個反向的新 commit，而不是刪掉舊的。
