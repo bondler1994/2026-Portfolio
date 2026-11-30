@@ -1,0 +1,25 @@
+:host { display: block; min-height: 100svh; background: var(--blue-500); padding-top: 4.5rem; }
+
+.hero {
+  min-height: calc(100svh - 4.5rem); display: grid; align-content: center; gap: 1.75rem;
+  padding-block: 3rem;
+}
+.hero__eyebrow, .hero__meta { opacity: .7; }
+.hero__title {
+  display: grid; font-size: clamp(2.75rem, 8.5vw, 9rem); font-weight: 700; line-height: .95;
+  letter-spacing: -.035em; text-transform: uppercase;
+}
+.hero__line { white-space: nowrap; }
+.hero__line:last-child { color: var(--inverse); }
+.hero__lede { max-width: 38rem; font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .85rem 1.4rem;
+  border: 1px solid var(--fg); border-radius: 999px; font-weight: 600;
+  transition: background-color .2s, color .2s;
+  &:hover, &:focus-visible { background: var(--fg); color: var(--inverse); }
+  &--solid { background: var(--fg); color: var(--inverse); &:hover, &:focus-visible { background: var(--inverse); color: var(--fg); } }
+}
+
+@media (max-width: 640px) { .hero__line { white-space: normal; } }
