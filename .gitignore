@@ -15,4 +15,5 @@ site.tgz
 
 # 已不在網站上、且為公司未上線畫面，不公開
 /public/media/projects/t3co-coworking-website
-commit-history.bat
+# 本機用的 Windows 腳本，不上傳
+*.bat
