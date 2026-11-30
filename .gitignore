@@ -1,0 +1,18 @@
+/dist
+/out-tsc
+/node_modules
+/.angular/cache
+.DS_Store
+*.log
+
+# 本機工具與部署暫存，不上傳
+/.angular
+/.wrangler
+site.tgz
+/tools
+.env
+.env.*
+
+# 已不在網站上、且為公司未上線畫面，不公開
+/public/media/projects/t3co-coworking-website
+commit-history.bat
