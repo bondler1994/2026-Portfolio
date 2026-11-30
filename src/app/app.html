@@ -1,0 +1,27 @@
+<a class="skip-link" href="#main">{{ i18n.t('skip') }}</a>
+
+<header class="bar" [class.bar--lime]="!onBlue()" [class.bar--hidden]="barHidden()" (focusin)="barHidden.set(false)">
+  <div class="bar__inner container">
+    <a routerLink="/" class="bar__brand" [attr.aria-label]="site.name + ', ' + i18n.t('nav.home')">
+      <span class="bar__mark" aria-hidden="true">W</span>
+      <span>{{ site.name }}</span>
+    </a>
+    <nav class="bar__nav label" aria-label="Primary">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">{{ i18n.t('nav.home') }}</a>
+      <a routerLink="/work" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{ i18n.t('nav.work') }}</a>
+      <a routerLink="/about" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{ i18n.t('nav.about') }}</a>
+      <a routerLink="/contact" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{ i18n.t('nav.contact') }}</a>
+      <button type="button" class="bar__lang" (click)="i18n.toggle()" [attr.aria-label]="i18n.t('lang.switchLabel')">
+        <span [class.is-on]="i18n.lang() === 'zh'">中</span>
+        <span [class.is-on]="i18n.lang() === 'en'">EN</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <router-outlet />
+</main>
+
+<app-scrollbar />
+<app-cursor />
