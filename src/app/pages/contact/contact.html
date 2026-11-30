@@ -1,0 +1,29 @@
+<section class="head container" aria-labelledby="contact-title">
+  <p class="label head__eyebrow">{{ i18n.t('contact.eyebrow') }}</p>
+  <h1 id="contact-title" class="head__title" [appScramble]="i18n.t('contact.title')" scrambleOn="load"></h1>
+  <p class="head__lede">{{ i18n.t('contact.lede') }}</p>
+</section>
+
+<ol class="list">
+  <li class="row">
+    <a class="row__link container" [href]="'mailto:' + site.email" (pointerenter)="mail.play()" (focus)="mail.play()">
+      <span class="row__num label">→</span>
+      <span class="row__title huge" #mail="appScramble" [appScramble]="i18n.t('contact.sayHello')" scrambleOn="manual"></span>
+      <span class="row__meta label">{{ site.email }}</span>
+    </a>
+  </li>
+  @for (l of site.links; track l.label) {
+    <li class="row">
+      <a class="row__link container" [href]="l.href" target="_blank" rel="noopener" (pointerenter)="link.play()" (focus)="link.play()">
+        <span class="row__num label">↗</span>
+        <span class="row__title huge" #link="appScramble" [appScramble]="l.label" scrambleOn="manual"></span>
+        <span class="row__meta label">{{ i18n.t('contact.open') }}</span>
+      </a>
+    </li>
+  }
+</ol>
+
+<p class="foot container label">
+  <span>© {{ site.name }}</span>
+  <span>Angular · Prerendered (SSG)</span>
+</p>
