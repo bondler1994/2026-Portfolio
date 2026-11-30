@@ -1,0 +1,57 @@
+:host { display: block; min-height: 100svh; background: var(--blue-500); }
+
+.index { position: relative; padding-top: 4.5rem; padding-bottom: clamp(4rem, 8vw, 6rem); }
+
+.intro {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding-block: 2.5rem 1rem;
+}
+.intro__right { opacity: .7; }
+
+.list { border-top: 1px solid var(--line); }
+.row { border-bottom: 1px solid var(--line); transition: opacity .4s var(--ease-out); }
+.row--dim { opacity: .55; }
+.row__link {
+  display: grid; align-items: center; gap: 1rem;
+  grid-template-columns: 2.5rem 1fr auto;
+  padding-block: clamp(.4rem, 1.2vw, 1rem);
+}
+.row__title { white-space: nowrap; overflow: hidden; text-overflow: clip; transition: color .2s, transform .5s var(--ease-out); }
+.row__num, .row__meta { opacity: .7; }
+.row--active .row__title,
+.row__link:hover .row__title,
+.row__link:focus-visible .row__title { color: var(--inverse); transform: translateX(.6rem); }
+
+.also { display: grid; gap: .75rem; padding-block: 2.5rem 1rem; }
+.also__title { opacity: .7; font-weight: 400; }
+.also__row {
+  display: grid; grid-template-columns: 12rem 1fr auto; gap: 1rem; align-items: baseline;
+  padding-block: .6rem; border-bottom: 1px solid var(--line);
+  @media (max-width: 640px) { grid-template-columns: 1fr; gap: .2rem; }
+}
+.also__name { font-weight: 600; text-transform: uppercase; letter-spacing: -.01em; }
+.also__note, .also__year { opacity: .8; }
+
+/* 預覽：固定在右側。手機外框靠高度、筆電外框靠寬度，都放得進 5:4 的框 */
+.preview {
+  position: fixed; z-index: 10; right: var(--gutter); top: 50%;
+  width: clamp(20rem, 34vw, 38rem); aspect-ratio: 5 / 4;
+  pointer-events: none; opacity: 0;
+  transform: translate3d(2rem, -50%, 0);
+  transition: opacity .35s var(--ease-out), transform .6s var(--ease-out);
+}
+.preview--on { opacity: 1; transform: translate3d(0, -50%, 0); }
+.preview__item {
+  position: absolute; inset: 0; aspect-ratio: auto;
+  opacity: 0; scale: 1.04;
+  transition: opacity .35s var(--ease-out), scale .6s var(--ease-out);
+}
+.preview__item--on { opacity: 1; scale: 1; }
+
+@media (hover: none), (pointer: coarse) { .preview { display: none; } }
+
+@media (max-width: 640px) {
+  .row__link { grid-template-columns: 1.75rem 1fr; }
+  .row__meta { display: none; }
+  .row__title { white-space: normal; }
+}

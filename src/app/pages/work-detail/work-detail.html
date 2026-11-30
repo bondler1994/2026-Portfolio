@@ -1,0 +1,77 @@
+@if (project(); as p) {
+  <article class="case">
+    <header class="hero container">
+      <p class="label">{{ i18n.tr(p.kicker) }}</p>
+      <h1 class="hero__title" [appScramble]="i18n.tr(p.title)" scrambleOn="load"></h1>
+      <p class="hero__summary">{{ i18n.tr(p.summary) }}</p>
+    </header>
+
+    <dl class="facts container">
+      <div><dt class="label">{{ i18n.t('detail.role') }}</dt><dd>{{ i18n.tr(p.role) }}</dd></div>
+      <div><dt class="label">{{ i18n.t('detail.year') }}</dt><dd>{{ p.year }}</dd></div>
+      <div><dt class="label">{{ i18n.t('detail.context') }}</dt><dd>{{ i18n.tr(p.context) }}</dd></div>
+      <div><dt class="label">{{ i18n.t('detail.stack') }}</dt><dd>{{ p.stack.join(' · ') }}</dd></div>
+    </dl>
+
+    <section class="collage container" aria-label="Demos">
+      @for (m of collage(); track m.src; let i = $index) {
+        <figure class="collage__item" [class.collage__item--right]="i % 2 === 1"
+                [class.collage__item--laptop]="m.device === 'laptop'" [attr.data-speed]="speed(i)">
+          <app-media [media]="m" />
+          <figcaption>
+            <span class="collage__cap">{{ m.caption ? i18n.tr(m.caption) : i18n.tr(p.title) }}</span>
+            <span class="label">{{ i18n.tr(m.alt) }}</span>
+          </figcaption>
+        </figure>
+      }
+    </section>
+
+    @if (p.confidential) {
+      <p class="note container label">
+        {{ i18n.t('detail.confidential') }}
+      </p>
+    }
+
+    @if (p.metrics.length) {
+      <section class="metrics container" aria-label="Key numbers">
+        @for (m of p.metrics; track $index) {
+          <div class="metric" data-reveal>
+            <span class="metric__value">{{ m.value }}</span>
+            <span class="label">{{ i18n.tr(m.label) }}</span>
+          </div>
+        }
+      </section>
+    }
+
+    <div class="body container">
+      @for (s of p.sections; track $index) {
+        <section class="block" data-reveal>
+          <h2 class="label">{{ i18n.tr(s.heading) }}</h2>
+          <div class="block__text">
+            @for (para of s.body; track $index) {
+              <p>{{ i18n.tr(para) }}</p>
+            }
+          </div>
+        </section>
+      }
+    </div>
+
+    <nav class="end" aria-label="More projects">
+      <a routerLink="/work" class="end__row container">
+        <span class="label">←</span>
+        <span class="huge">{{ i18n.t('detail.allWork') }}</span>
+      </a>
+      @if (next(); as n) {
+        <a [routerLink]="['/work', n.slug]" class="end__row container" (pointerenter)="nx.play()" (focus)="nx.play()">
+          <span class="label">{{ i18n.t('detail.next') }}</span>
+          <span class="huge" #nx="appScramble" [appScramble]="i18n.tr(n.title)" scrambleOn="manual"></span>
+        </a>
+      }
+    </nav>
+  </article>
+} @else {
+  <section class="missing container">
+    <h1 class="huge">{{ i18n.t('detail.notFound') }}</h1>
+    <a routerLink="/work" class="label">{{ i18n.t('detail.back') }}</a>
+  </section>
+}

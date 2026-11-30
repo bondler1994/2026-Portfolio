@@ -1,0 +1,45 @@
+<section class="index" aria-labelledby="work-title">
+  <div class="intro container">
+    <h1 id="work-title" class="label">{{ i18n.t('work.title') }} ({{ projects.length }})</h1>
+    <p class="label intro__right">{{ i18n.tr(site.role) }}</p>
+  </div>
+
+  <ol class="list" (pointerleave)="leave()">
+    @for (p of projects; track p.slug; let i = $index) {
+      <li class="row" [class.row--active]="active() === i" [class.row--dim]="active() !== null && active() !== i">
+        <a
+          class="row__link container"
+          [routerLink]="['/work', p.slug]"
+          (pointerenter)="enter(i)"
+          (focus)="enter(i)"
+          (blur)="leave()"
+        >
+          <span class="row__num label">{{ pad(i) }}</span>
+          <span class="row__title huge" [appScramble]="i18n.tr(p.title)" scrambleOn="load" [scrambleDelay]="200 + i * 120"></span>
+          <span class="row__meta label">{{ p.year }}</span>
+        </a>
+      </li>
+    }
+  </ol>
+
+  <div class="also container" data-reveal>
+    <h2 class="label also__title">{{ i18n.t('work.also') }}</h2>
+    <ul class="also__list">
+      @for (w of otherWork; track w.title) {
+        <li class="also__row">
+          <span class="also__name">{{ w.title }}</span>
+          <span class="also__note">{{ i18n.tr(w.note) }}</span>
+          <span class="label also__year">{{ w.year }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <!-- 預覽固定在畫面右側；切換作品時交叉淡入淡出，只播目前那一支。只在有滑鼠的裝置顯示 -->
+  <div class="preview" [class.preview--on]="active() !== null" aria-hidden="true">
+    @for (p of projects; track p.slug; let i = $index) {
+      <app-media class="preview__item" [class.preview__item--on]="active() === i"
+                 [media]="p.media[0]" [playing]="active() === i" />
+    }
+  </div>
+</section>
