@@ -13,11 +13,11 @@
       <div><dt class="label">{{ i18n.t('detail.stack') }}</dt><dd>{{ p.stack.join(' · ') }}</dd></div>
     </dl>
 
-    <section class="collage container" aria-label="Demos">
+    <section class="collage container" [attr.aria-label]="i18n.t('detail.demos')">
       @for (m of collage(); track m.src) {
         <figure class="collage__item" [class.collage__item--laptop]="m.device === 'laptop'">
           <button type="button" class="collage__open" (click)="open(m, $event)"
-                  [attr.aria-label]="i18n.t('detail.enlarge') + '：' + i18n.tr(m.alt)">
+                  [attr.aria-label]="i18n.t('detail.enlarge') + ' · ' + i18n.tr(m.alt)">
             <app-media [media]="m" />
             <span class="collage__hint label" aria-hidden="true">{{ i18n.t('detail.enlarge') }} +</span>
           </button>
@@ -36,7 +36,7 @@
     }
 
     @if (p.metrics.length) {
-      <section class="metrics container" aria-label="Key numbers">
+      <section class="metrics container" [attr.aria-label]="i18n.t('detail.metrics')">
         @for (m of p.metrics; track $index) {
           <div class="metric" data-reveal>
             <span class="metric__value">{{ m.value }}</span>
@@ -59,7 +59,7 @@
       }
     </div>
 
-    <nav class="end" aria-label="More projects">
+    <nav class="end" [attr.aria-label]="i18n.t('detail.more')">
       <a routerLink="/work" class="end__row container">
         <span class="label">←</span>
         <span class="huge">{{ i18n.t('detail.allWork') }}</span>
@@ -79,12 +79,16 @@
   </section>
 }
 
-<!-- 放大檢視：點作品錄影開啟，點遮罩、✕ 或 Esc 關閉 -->
+<!--
+  放大檢視：用原生 <dialog> + showModal()。
+  瀏覽器會自動處理：焦點鎖在 dialog 裡、Esc 關閉、背景不能被點到或被螢幕閱讀器讀到。
+  點遮罩、✕ 或 Esc 都會關閉。
+-->
 @if (zoomed(); as z) {
-  <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="i18n.tr(z.alt)" (click)="close()">
-    <button #closeBtn type="button" class="lightbox__close" (click)="close()" [attr.aria-label]="i18n.t('detail.close')">✕</button>
-    <div class="lightbox__stage" [class.lightbox__stage--laptop]="z.device === 'laptop'" (click)="$event.stopPropagation()">
+  <dialog #dlg class="lightbox" [attr.aria-label]="i18n.tr(z.alt)" (close)="close()" (click)="onBackdrop($event)">
+    <button type="button" class="lightbox__close" (click)="close()" [attr.aria-label]="i18n.t('detail.close')">✕</button>
+    <div class="lightbox__stage" [class.lightbox__stage--laptop]="z.device === 'laptop'">
       <app-media [media]="z" />
     </div>
-  </div>
+  </dialog>
 }

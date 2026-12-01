@@ -83,4 +83,7 @@ html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 
 /* 放大檢視開啟時鎖住背景捲動 */
 html.lightbox-open { overflow: hidden; }
+/* dialog 在瀏覽器的最上層（top layer），自訂游標會被蓋住，所以這時改回系統游標 */
+html.custom-cursor.lightbox-open, html.custom-cursor.lightbox-open * { cursor: auto !important; }
+html.custom-cursor.lightbox-open button { cursor: pointer !important; }
 html.lightbox-open app-scrollbar { opacity: 0 !important; pointer-events: none !important; }
