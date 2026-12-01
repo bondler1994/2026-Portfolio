@@ -2,6 +2,30 @@
 
 新的紀錄寫在最上面。
 
+## 2026-12-01 · 全站檢視：機密、文案、SEO、404、無障礙
+**機密**
+- T3CO 未上線影片原本放在 `public/`，`.gitignore` 擋得住 git、擋不住 build，會被打包進 dist。移到 `_private/`（已 gitignore）
+- 舊的 Pages 站（watson-portfolio.pages.dev，11/26 用 3-deploy.bat 直傳）裡有這些影片，要到 Cloudflare 後台刪掉整個 Pages 專案
+
+**文案**
+- 全部改成口語；首頁和平台頁的角色描述統一為 UI/UX；平台中文說明改用虛構品牌呈現
+- T3CO 成效改寫為「期間新客戶月增 20%」，描述更精確
+- 技術欄與技能表精簡，只列實際使用、能深入說明的項目；AI Cut、Comment Pilot 的角色改成「產品設計，用 Claude Code 開發」，寫清楚分工
+- About 頁原本沒有看得到的自我介紹（`about.title` 沒用到），補在照片旁邊
+
+**程式**
+- 新增 `core/seo.ts`：title、description、Open Graph、canonical 集中處理；作品內頁的預覽圖用錄影封面；新增 `public/og.png`
+- 404：新增 `/404` 路由，postbuild 複製成 `404.html`，wrangler 改 `404-page`。原本 SPA fallback 會拿預先渲染的首頁去 hydrate 404，狀態碼也是 200
+- `app-media`：`[muted]="true"` 改用 property binding，動態建立的 video 只有 attribute 不會真的靜音，autoplay 會被擋
+- 作品列表：右側預覽只在有滑鼠的裝置渲染，手機不再偷載 6 支影片
+- Scramble：每幀讀最新文字（切換語言不會卡在舊語言），中文用中文亂碼避免寬度跳動
+- Lightbox 改用原生 `<dialog>` + `showModal()`：焦點鎖定、Esc、背景 inert 交給瀏覽器
+- 游標停下來就不跑 requestAnimationFrame；aria-label 全部雙語；README 重寫（原本結尾有 UTF-16 亂碼）
+
+**待辦**
+- 語言：SSG 只輸出英文，中文訪客會先看到英文再切換。之後做 `/zh`、`/en` 兩組預先渲染路由加 `hreflang`
+- 測試：先寫資料完整性測試（每個 media 檔案都存在）
+
 ## 2026-11-30 · 集團平台錄影重錄（新版設計稿）
 - 來源：`Downloads\FARSAIL-新版\FARSAIL Dashboard 新版.html`（新增深色模式與更多側欄頁面），原檔沒有修改
 - 用無頭 Chrome + CDP screencast 錄 30 秒、1440×938、30fps；藏掉設計交付外層的導覽列，只錄 App 本體，加上假游標與點擊漣漪
@@ -82,9 +106,9 @@
   - 官網 V2：63 頁是公司設計師交付的 HTML，透過我設計的 Claude harness 規格書轉成 Angular。
   - T3CO 官網從主要作品移到「其他參與」，只寫維護與月增 20%。WMS 只寫「專案中途接手」。
   - 聯絡方式換成真實 email、LinkedIn、GitHub。
-- 面試風險瘦身：技能表只留講得出來的（拿掉 Docker、CI/CD、EF Core、GSAP、SSR、Electron、FFmpeg），AI Cut 和 Comment Pilot 的技術欄標明「Claude Code (AI-assisted)」。原則：網站上每一項都要能講 2 分鐘並回答「為什麼」。
+- 技能表精簡：只留實際使用的技術（拿掉 Docker、CI/CD、EF Core、GSAP、SSR、Electron、FFmpeg），AI Cut 和 Comment Pilot 的技術欄標明「Claude Code (AI-assisted)」。原則：網站上每一項都要能深入說明，並回答「為什麼」。
 - Datebook 作品頁：用 6/18 的 Claude Design 原型（Downloads\2026 DateBook\6.18）錄手機版操作影片。原型的照片來自 pravatar／picsum，錄影時從 Watson 的 Chrome 下載 15 張圖（Downloads\datebook-avatars.json）再在本機替換，不改原型檔。角色寫 UI/UX 設計，技術只寫 Claude Design。
-- 往後規則：做到後端或新技術時先教 Watson，他講得出來再加進技能表。
+- 往後規則：做到後端或新技術時，先學會再加進技能表。
 
 ## 2026-11-30 ～ 12-01 · 上線、網域、作品頁優化
 - 程式放上 GitHub（bondler1994/2026-Profolio），本機 .bat、T3CO 影片、wrangler 暫存不上傳。
