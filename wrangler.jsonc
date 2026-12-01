@@ -5,7 +5,7 @@
   "assets": {
     // Angular build 完的輸出資料夾
     "directory": "./dist/watson-portfolio/browser",
-    // 找不到的網址回傳 index.html，交給 Angular 的 router 顯示 404 頁
-    "not_found_handling": "single-page-application"
+    // 找不到的網址回傳 404.html（狀態碼 404）。所有頁面都已預先渲染，不需要 SPA fallback
+    "not_found_handling": "404-page"
   }
 }

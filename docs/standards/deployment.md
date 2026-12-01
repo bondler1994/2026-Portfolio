@@ -45,7 +45,7 @@
 ## 實作紀錄（2026-11-30）：Workers 連動 GitHub
 
 - Cloudflare 後台現在預設建 Workers；用指令建的 Direct Upload Pages 專案不能改成連動 Git。
-- 靜態網站用 Workers 靜態資源：根目錄 `wrangler.jsonc` 指定 `assets.directory = ./dist/watson-portfolio/browser`、`not_found_handling = single-page-application`。
+- 靜態網站用 Workers 靜態資源：根目錄 `wrangler.jsonc` 指定 `assets.directory = ./dist/watson-portfolio/browser`、`not_found_handling = 404-page`（找不到的網址回傳 build 時產生的 404.html，狀態碼 404）。
 - Build command：`npm run build`；Deploy command：`npx wrangler deploy`；環境變數 `NODE_VERSION=22`。
 - push 到 main → 自動 build 與部署。build 失敗不會部署（最基本的 CI）。尚未加入測試。
 

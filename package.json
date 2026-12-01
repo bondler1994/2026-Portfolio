@@ -6,6 +6,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "postbuild": "node -e \"const d='dist/watson-portfolio/browser/';require('fs').copyFileSync(d+'404/index.html',d+'404.html')\"",
     "watch": "ng build --watch --configuration development"
   },
   "dependencies": {
