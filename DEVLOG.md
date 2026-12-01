@@ -85,3 +85,14 @@
 - 面試風險瘦身：技能表只留講得出來的（拿掉 Docker、CI/CD、EF Core、GSAP、SSR、Electron、FFmpeg），AI Cut 和 Comment Pilot 的技術欄標明「Claude Code (AI-assisted)」。原則：網站上每一項都要能講 2 分鐘並回答「為什麼」。
 - Datebook 作品頁：用 6/18 的 Claude Design 原型（Downloads\2026 DateBook\6.18）錄手機版操作影片。原型的照片來自 pravatar／picsum，錄影時從 Watson 的 Chrome 下載 15 張圖（Downloads\datebook-avatars.json）再在本機替換，不改原型檔。角色寫 UI/UX 設計，技術只寫 Claude Design。
 - 往後規則：做到後端或新技術時先教 Watson，他講得出來再加進技能表。
+
+## 2026-11-30 ～ 12-01 · 上線、網域、作品頁優化
+- 程式放上 GitHub（bondler1994/2026-Profolio），本機 .bat、T3CO 影片、wrangler 暫存不上傳。
+- Cloudflare Workers 連動 GitHub：push 到 main 自動 build、部署（`wrangler.jsonc`）。
+- 網域 watsonli.com：DNS 從 Gandi 交給 Cloudflare，綁定 Worker 自訂網域，HTTPS 自動。
+- 藍色調亮為 #4F6BFF（黑字對比 4.6:1，WCAG AA）。
+- 作品內頁：錄影改為置中排列，點擊開啟放大檢視（遮罩、✕、Esc 關閉，焦點管理）。
+- 用詞校正：「UI 行為矩陣」改為業界通用的「角色權限矩陣」；Design Token 改為兩層（原始值、語意）。
+- 作品說明改為口語（speak-human-tw 審稿 11 處，中英同步）；集團平台拿掉 44 家 / 95 據點兩個規模數字。
+- 聯絡頁大標改為「有職缺或案子，歡迎找我聊。」
+- About 社群經營新增「屈程式 Watson」IG（@watson_podcast，2026.10 起，約 3,300 追蹤），放在 FitFam 上方。
