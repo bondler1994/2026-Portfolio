@@ -14,7 +14,7 @@
   </li>
   @for (l of site.links; track l.label) {
     <li class="row">
-      <a class="row__link container" [href]="l.href" target="_blank" rel="noopener" (pointerenter)="link.play()" (focus)="link.play()">
+      <a class="row__link container" [href]="l.href" target="_blank" rel="noopener noreferrer" (pointerenter)="link.play()" (focus)="link.play()">
         <span class="row__num label">↗</span>
         <span class="row__title huge" #link="appScramble" [appScramble]="l.label" scrambleOn="manual"></span>
         <span class="row__meta label">{{ i18n.t('contact.open') }}</span>

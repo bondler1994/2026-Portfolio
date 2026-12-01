@@ -1,8 +1,8 @@
 import { Component, effect, inject } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { SITE } from '../../data/site.data';
 import { I18n } from '../../core/i18n';
+import { Seo } from '../../core/seo';
 import { Scramble } from '../../core/scramble';
 import { revealOnScroll, useScrollMotion } from '../../core/scroll-motion';
 
@@ -18,12 +18,10 @@ export class Home {
   protected readonly site = SITE;
 
   constructor() {
-    const title = inject(Title);
-    const meta = inject(Meta);
-    effect(() => {
-      title.setTitle(`${SITE.name} · ${this.i18n.tr(SITE.role)}`);
-      meta.updateTag({ name: 'description', content: this.i18n.t('home.lede') });
-    });
+    const seo = inject(Seo);
+    effect(() =>
+      seo.set({ title: `${SITE.name} · ${this.i18n.tr(SITE.role)}`, description: this.i18n.t('home.lede'), path: '/' }),
+    );
     useScrollMotion(({ gsap, root }) => revealOnScroll(gsap, root));
   }
 }

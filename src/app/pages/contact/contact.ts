@@ -1,7 +1,7 @@
 import { Component, effect, inject } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 import { SITE } from '../../data/site.data';
 import { I18n } from '../../core/i18n';
+import { Seo } from '../../core/seo';
 import { Scramble } from '../../core/scramble';
 
 @Component({
@@ -15,11 +15,9 @@ export class Contact {
   protected readonly site = SITE;
 
   constructor() {
-    const title = inject(Title);
-    const meta = inject(Meta);
-    effect(() => {
-      title.setTitle(`${this.i18n.t('nav.contact')} · ${SITE.name}`);
-      meta.updateTag({ name: 'description', content: this.i18n.t('contact.lede') });
-    });
+    const seo = inject(Seo);
+    effect(() =>
+      seo.set({ title: `${this.i18n.t('nav.contact')} · ${SITE.name}`, description: this.i18n.t('contact.lede'), path: '/contact' }),
+    );
   }
 }

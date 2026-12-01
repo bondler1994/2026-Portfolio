@@ -1,8 +1,8 @@
 import { Component, effect, inject } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { CAPABILITIES, COMMUNITIES, EDUCATION, EXPERIENCE, LEARNING, PORTRAIT, SITE } from '../../data/site.data';
 import { I18n } from '../../core/i18n';
+import { Seo } from '../../core/seo';
 import { Scramble } from '../../core/scramble';
 import { revealOnScroll, useScrollMotion } from '../../core/scroll-motion';
 
@@ -24,12 +24,15 @@ export class About {
   protected readonly learning = LEARNING;
 
   constructor() {
-    const title = inject(Title);
-    const meta = inject(Meta);
-    effect(() => {
-      title.setTitle(`${this.i18n.t('nav.about')} · ${SITE.name}`);
-      meta.updateTag({ name: 'description', content: this.i18n.t('about.lede') });
-    });
+    const seo = inject(Seo);
+    effect(() =>
+      seo.set({
+        title: `${this.i18n.t('nav.about')} · ${SITE.name}`,
+        description: this.i18n.t('about.lede'),
+        path: '/about',
+        image: PORTRAIT,
+      }),
+    );
 
     useScrollMotion(({ gsap, root }) => {
       // 照片：由下往上揭開
