@@ -25,6 +25,7 @@
 .comm__name { display: grid; gap: .5rem; align-content: start; .label { opacity: .7; } }
 .comm__body { display: grid; gap: 1rem; font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
 .comm__photo { margin: 0; overflow: hidden; img { width: 100%; height: auto; display: block; } }
+.comm__photo--square { max-width: 18rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; li { border: 1px solid var(--fg); border-radius: 999px; padding: .3rem .7rem; } }
 
 .skills {

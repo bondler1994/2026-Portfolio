@@ -63,7 +63,13 @@
         </div>
         <div class="comm__body">
           @if (c.photo) {
-            <figure class="comm__photo"><img [src]="c.photo" [alt]="c.name" loading="lazy" width="1328" height="981" /></figure>
+            <figure class="comm__photo" [class.comm__photo--square]="c.link">
+              @if (c.link) {
+                <a [href]="c.link" target="_blank" rel="noopener"><img [src]="c.photo" [alt]="c.name" loading="lazy" /></a>
+              } @else {
+                <img [src]="c.photo" [alt]="c.name" loading="lazy" width="1328" height="981" />
+              }
+            </figure>
           }
           <p>{{ i18n.tr(c.body) }}</p>
           <ul class="tags">

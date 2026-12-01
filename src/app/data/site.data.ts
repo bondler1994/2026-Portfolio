@@ -33,7 +33,7 @@ export const EXPERIENCE: { period: string; org: Txt; role: Txt; place: Txt; poin
     role: { en: 'Front-end Engineer & UI/UX · MIS', zh: '前端工程師 兼 UI/UX · 資訊部' },
     place: { en: 'Taipei', zh: '台北' },
     points: [
-      { en: 'Designed the UI/UX of the group information platform: audited a 75-page prototype into 10 layout archetypes and a 4-role behaviour matrix.', zh: '負責集團資訊整合平台的 UI/UX 設計：把 75 頁原型整理成 10 種版型和 4 種角色的行為矩陣。' },
+      { en: 'Designed the UI/UX of the group information platform: audited a 75-page prototype into 10 layout archetypes and a 4-role permission matrix.', zh: '負責集團資訊整合平台的 UI/UX 設計：把 75 頁原型整理成 10 種版型和 4 種角色的權限矩陣。' },
       { en: 'Learned Angular in two weeks and shipped the annual conference app solo in about a month.', zh: '兩週學會 Angular，約一個月獨立完成年會 App。' },
       { en: 'Migrated the 63-page corporate website to Angular with an AI-assisted workflow.', zh: '用 AI 分階段工作流，把 63 頁官網搬進 Angular。' },
       { en: 'Maintained the T3CO website (ASP.NET MVC), contributing to +20% new customers month over month.', zh: '維護 T3CO 官網（ASP.NET MVC），帶動新客戶月增 20%。' },
@@ -63,7 +63,19 @@ export const EXPERIENCE: { period: string; org: Txt; role: Txt; place: Txt; poin
 export const EDUCATION: Txt = { en: 'Tung Fang Design University', zh: '東方設計大學' };
 
 /** 關於我：經營的社群 */
-export const COMMUNITIES: { name: string; role: Txt; since: string; body: Txt; tags: string[]; photo?: string }[] = [
+export const COMMUNITIES: { name: string; role: Txt; since: string; body: Txt; tags: string[]; photo?: string; link?: string }[] = [
+  {
+    name: '屈程式 Watson',
+    role: { en: 'Creator · AI on Instagram', zh: '經營者 · AI 技術 IG' },
+    since: '2026.10 –',
+    body: {
+      en: 'I run @watson_podcast on Instagram, where I talk about AI tools and techniques and share what I learn along the way. It has about 3,300 followers so far.',
+      zh: '我經營 IG 帳號 @watson_podcast，講 AI 技術，也把自己持續學到的東西分享出來。目前大約 3,300 人追蹤。',
+    },
+    tags: ['@watson_podcast', 'AI', 'Reels'],
+    photo: '/media/about/quchengshi.webp',
+    link: 'https://www.instagram.com/watson_podcast/',
+  },
   {
     name: 'FitFam',
     role: { en: 'Co-organizer · fitness community', zh: '共同經營者 · 運動社群' },
