@@ -13,7 +13,7 @@ site.tgz
 .env
 .env.*
 
-# 已不在網站上、且為公司未上線畫面，不公開
-/public/media/projects/t3co-coworking-website
+# 公司未上線畫面，不公開：放在 public/ 以外，build 才不會把它打包出去
+/_private
 # 本機用的 Windows 腳本，不上傳
 *.bat
