@@ -44,26 +44,37 @@ export class Cursor {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.documentElement.classList.add('custom-cursor');
 
+      // 只有在圓點還沒追上滑鼠時才跑動畫；停下來就不再每幀重算，省電
+      let running = false;
+      const step = () => {
+        const ease = reduce ? 1 : 0.2;
+        const dx = this.target.x - this.pos.x;
+        const dy = this.target.y - this.pos.y;
+        const settled = Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1;
+        this.pos.x = settled ? this.target.x : this.pos.x + dx * ease;
+        this.pos.y = settled ? this.target.y : this.pos.y + dy * ease;
+        el.style.transform = `translate3d(${this.pos.x}px, ${this.pos.y}px, 0)`;
+        if (settled) running = false;
+        else this.frame = requestAnimationFrame(step);
+      };
+      const kick = () => {
+        if (running) return;
+        running = true;
+        this.frame = requestAnimationFrame(step);
+      };
+
       const onMove = (e: PointerEvent) => {
         this.target.x = e.clientX;
         this.target.y = e.clientY;
         this.visible.set(true);
         const interactive = (e.target as Element | null)?.closest('a, button, [role="button"]');
         this.hovering.set(!!interactive);
+        kick();
       };
       const onLeave = () => this.visible.set(false);
 
-      const step = () => {
-        const ease = reduce ? 1 : 0.2;
-        this.pos.x += (this.target.x - this.pos.x) * ease;
-        this.pos.y += (this.target.y - this.pos.y) * ease;
-        el.style.transform = `translate3d(${this.pos.x}px, ${this.pos.y}px, 0)`;
-        this.frame = requestAnimationFrame(step);
-      };
-
       window.addEventListener('pointermove', onMove, { passive: true });
       document.documentElement.addEventListener('pointerleave', onLeave);
-      this.frame = requestAnimationFrame(step);
 
       destroyRef.onDestroy(() => {
         window.removeEventListener('pointermove', onMove);
