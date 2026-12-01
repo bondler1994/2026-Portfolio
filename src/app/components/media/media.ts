@@ -16,7 +16,7 @@ import { I18n } from '../../core/i18n';
   template: `
     <div [class]="media().device">
       <div class="screen">
-        <video #vid [src]="media().src" [attr.poster]="media().poster" muted loop playsinline
+        <video #vid [src]="media().src" [attr.poster]="media().poster" [muted]="true" loop playsinline
                [autoplay]="playing()" preload="metadata" [attr.aria-label]="alt()"></video>
       </div>
       <img class="frame" [src]="frame()" alt="" aria-hidden="true" />
@@ -48,6 +48,8 @@ export class Media {
   );
 
   constructor() {
+    // 注意：muted 用 [muted]="true" 綁 property。元件由瀏覽器端重新渲染（ngSkipHydration），
+    // video 是 JS 動態建立的，只寫 muted attribute 不會讓它真的靜音，瀏覽器就會擋掉自動播放。
     effect(() => {
       const el = this.video()?.nativeElement;
       if (!el || typeof el.play !== 'function') return; // SSG（Node）沒有真正的 video

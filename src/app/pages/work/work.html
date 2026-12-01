@@ -35,11 +35,13 @@
     </ul>
   </div>
 
-  <!-- 預覽固定在畫面右側；切換作品時交叉淡入淡出，只播目前那一支。只在有滑鼠的裝置顯示 -->
-  <div class="preview" [class.preview--on]="active() !== null" aria-hidden="true">
-    @for (p of projects; track p.slug; let i = $index) {
-      <app-media class="preview__item" [class.preview__item--on]="active() === i"
-                 [media]="p.media[0]" [playing]="active() === i" />
-    }
-  </div>
+  <!-- 預覽固定在畫面右側；切換作品時交叉淡入淡出，只播目前那一支。只在有滑鼠的裝置渲染 -->
+  @if (canHover()) {
+    <div class="preview" [class.preview--on]="active() !== null" aria-hidden="true">
+      @for (p of projects; track p.slug; let i = $index) {
+        <app-media class="preview__item" [class.preview__item--on]="active() === i"
+                   [media]="p.media[0]" [playing]="active() === i" />
+      }
+    </div>
+  }
 </section>

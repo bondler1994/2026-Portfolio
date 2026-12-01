@@ -1,9 +1,9 @@
-import { Component, effect, inject, signal } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Component, afterNextRender, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OTHER_WORK, PROJECTS } from '../../data/projects.data';
 import { SITE } from '../../data/site.data';
 import { I18n } from '../../core/i18n';
+import { Seo } from '../../core/seo';
 import { Media } from '../../components/media/media';
 import { Scramble } from '../../core/scramble';
 import { revealOnScroll, useScrollMotion } from '../../core/scroll-motion';
@@ -22,14 +22,15 @@ export class Work {
   protected readonly site = SITE;
   /** 目前滑鼠停在哪一個作品上（null = 沒有） */
   protected readonly active = signal<number | null>(null);
+  /** 有滑鼠的裝置才渲染右側預覽；手機不渲染，就不會偷偷下載 6 支影片 */
+  protected readonly canHover = signal(false);
 
   constructor() {
-    const title = inject(Title);
-    const meta = inject(Meta);
-    effect(() => {
-      title.setTitle(`${this.i18n.t('work.title')} · ${SITE.name}`);
-      meta.updateTag({ name: 'description', content: this.i18n.t('home.lede') });
-    });
+    const seo = inject(Seo);
+    effect(() =>
+      seo.set({ title: `${this.i18n.t('work.title')} · ${SITE.name}`, description: this.i18n.t('home.lede'), path: '/work' }),
+    );
+    afterNextRender(() => this.canHover.set(window.matchMedia('(hover: hover) and (pointer: fine)').matches));
     useScrollMotion(({ gsap, root }) => revealOnScroll(gsap, root));
   }
 

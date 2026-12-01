@@ -48,7 +48,6 @@
 }
 .preview__item--on { opacity: 1; scale: 1; }
 
-@media (hover: none), (pointer: coarse) { .preview { display: none; } }
 
 @media (max-width: 640px) {
   .row__link { grid-template-columns: 1.75rem 1fr; }
