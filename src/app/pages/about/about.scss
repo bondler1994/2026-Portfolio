@@ -11,8 +11,14 @@
   @media (min-width: 1000px) { position: sticky; top: 5.5rem; }
 }
 .intro__main { display: grid; min-width: 0; }
-.intro__main .block:first-child { border-top: 0; padding-top: 0; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 自我介紹：照片右邊的第一段 */
+.hello { display: grid; gap: 1.25rem; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.hello__title {
+  font-size: clamp(2rem, 4vw, 3.75rem); font-weight: 700; line-height: 1;
+  letter-spacing: -.03em; text-transform: uppercase;
+}
+.hello__lede { max-width: 36rem; font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
 
 .block { display: grid; gap: 1.5rem; padding-block: 1.5rem clamp(4rem, 8vw, 6rem); border-top: 1px solid var(--line); }
 .block__head { opacity: .7; font-weight: 400; }

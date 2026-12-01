@@ -2,8 +2,8 @@ import { OtherWork, Project } from './project.model';
 
 /**
  * v1：作品資料先寫死在前端。v2：改成從 ASP.NET Core API 拿。
- * 每段文字都有 en / zh 兩個版本。
- * 標 TODO 的地方是我不確定的事實，請你確認或補上，不要放沒有根據的數字。
+ * 每段文字都有 en / zh 兩個版本，語氣要口語，像在跟人講話。
+ * 原則：只寫實際用到、能深入說明的技術。
  */
 const M = (slug: string) => `/media/projects/${slug}/`;
 
@@ -11,7 +11,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 't3ex-information-platform',
     title: { en: 'Group Information Platform', zh: '集團資訊整合平台' },
-    kicker: { en: 'UI/UX design for an internal group platform', zh: '集團內部平台 UI/UX 設計' },
+    kicker: { en: 'UI/UX for an internal group platform', zh: '集團內部平台的 UI/UX 設計' },
     year: '2025 – 2026',
     role: { en: 'UI/UX Designer', zh: 'UI/UX 設計' },
     context: {
@@ -19,8 +19,8 @@ export const PROJECTS: Project[] = [
       zh: '物流控股集團 · 以虛構品牌 FARSAIL 呈現',
     },
     summary: {
-      en: 'An internal platform that brings the group\'s scattered systems into one place. I owned the UI/UX end to end.',
-      zh: '處理台驊集團各部門資料，把分散在各處的系統整合到同一個平台。',
+      en: 'Each company in the group had its own systems, spread all over the place. This platform puts them in one spot. I owned the UI/UX from start to finish.',
+      zh: '集團旗下每間公司都有自己的系統，散在各處。這個平台把它們收進同一個地方，UI/UX 從頭到尾都是我負責。',
     },
     stack: ['Claude Design'],
     media: [
@@ -37,44 +37,43 @@ export const PROJECTS: Project[] = [
     ],
     confidential: true,
     metrics: [
-      { value: '75', label: { en: 'prototype pages audited', zh: '頁原型逐一盤點' } },
-      { value: '10', label: { en: 'layout archetypes extracted', zh: '種版型歸納' } },
-      { value: '4', label: { en: 'user roles mapped in a role-permission matrix', zh: '種角色的權限矩陣' } },
-      { value: '2', label: { en: 'layers of design tokens', zh: '層 Design Token' } },
+      { value: '75', label: { en: 'prototype pages, checked one by one', zh: '頁原型，一頁一頁看過' } },
+      { value: '10', label: { en: 'layout types pulled out of them', zh: '種版型，從裡面整理出來' } },
+      { value: '4', label: { en: 'roles, each with its own permissions', zh: '種角色，各自有不同權限' } },
     ],
     sections: [
       {
         heading: { en: 'The problem', zh: '問題' },
         body: [
           {
-            en: 'The group runs several companies, each with its own tools. Staff jumped between systems that looked and behaved differently, and every new screen was designed from scratch.',
-            zh: '集團旗下有好幾間公司，各自用不同的系統。同事得在長相、操作都不一樣的工具之間切換，每做一個新畫面都要從零開始設計。',
+            en: 'The group has several companies, and each one used its own tools. People jumped between systems that looked and worked differently. And every new screen was designed from scratch.',
+            zh: '集團有好幾間公司，每間都用自己的系統。同事每天在長相、操作都不一樣的工具之間跳來跳去，而且每做一個新畫面，都要從零開始畫。',
           },
         ],
       },
       {
-        heading: { en: 'From 75 pages to 10 archetypes', zh: '從 75 頁到 10 種版型' },
+        heading: { en: 'From 75 pages to 10 layouts', zh: '從 75 頁到 10 種版型' },
         body: [
           {
-            en: 'I went through all 75 prototype pages one by one. Ignoring what each page said, I looked only at how it was laid out, and ended up with 10 layout types. Every new feature now starts from one of them instead of from scratch.',
-            zh: '我把 75 頁原型一頁一頁看過，不管頁面寫什麼，只看它的骨架怎麼排，最後歸納出 10 種版型。之後要做新功能，直接從這 10 種挑一個開始，不用每次從零設計。',
+            en: 'I went through all 75 prototype pages. I ignored what each page said and only looked at how it was laid out. That gave me 10 layout types. Now a new feature starts by picking one of them, not from a blank page.',
+            zh: '我把 75 頁原型全部看過一遍。不看頁面寫什麼，只看它的骨架怎麼排，最後整理出 10 種版型。現在要做新功能，先從這 10 種挑一個，不用再從白紙開始。',
           },
           {
-            en: 'Then I made a role-permission matrix: for each of the 4 roles, what they can see and what they can click on every layout type. Developers had a clear reference and stopped asking who should see which button.',
-            zh: '接著做了一張角色權限矩陣，列出 4 種角色在每種版型上看得到什麼、能按什麼。開發時有依據，不用一直回頭問「這顆按鈕誰看得到」。',
+            en: 'Then I made one table for the 4 roles: on each layout, what can they see and what can they click? Developers stopped asking me who gets which button, because the answer was already in the table.',
+            zh: '接著我做了一張表，列出 4 種角色在每種版型上看得到什麼、按得到什麼。工程師不用再跑來問「這顆按鈕誰看得到」，答案都在表上。',
           },
         ],
       },
       {
-        heading: { en: 'A calm, functional visual language', zh: '安靜、實用的視覺語言' },
+        heading: { en: 'Quiet on purpose', zh: '刻意安靜的畫面' },
         body: [
           {
-            en: 'The whole platform uses flat blues with no gradients. Red, amber and green only ever appear as status colours, so when you see one, you know something needs attention.',
-            zh: '整體用扁平的藍色系，不用漸層。紅、黃、綠只用在狀態提示，平常不會出現，所以一看到就知道有事要處理。',
+            en: 'Everything is flat blue, no gradients. Red, yellow and green only show up for status. So when you see one, something actually needs you.',
+            zh: '整個平台都用扁平的藍色，不用漸層。紅、黃、綠只拿來表示狀態，平常不出現，所以一看到就知道有事要處理。',
           },
           {
-            en: 'Colours and styles are organised as design tokens in two layers: the raw palette, and names that say what each colour is for, like primary or warning. Changing the brand colour means editing one line.',
-            zh: '顏色和樣式整理成 Design Token，分兩層：一層是色票，一層是用途，例如「主色」「警示色」。要換品牌色時，改一個地方就好。',
+            en: 'Colours are set up in two layers. One is the palette itself. The other says what each colour is for, like "main" or "warning". To change the brand colour, you change one line.',
+            zh: '顏色分成兩層管理：一層是色票本身，一層是用途，例如「主色」「警示色」。要換品牌色，只要改一個地方。',
           },
         ],
       },
@@ -83,7 +82,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 't3ex-website',
     title: { en: 'Corporate Website V2', zh: '集團官網 V2' },
-    kicker: { en: 'A 63-page corporate site, rebuilt in Angular', zh: '63 頁企業官網，以 Angular 重建' },
+    kicker: { en: 'A 63-page corporate site, rebuilt in Angular', zh: '63 頁的企業官網，用 Angular 重建' },
     year: '2026',
     role: { en: 'Front-end Engineer · Unreleased', zh: '前端工程師 · 尚未上線' },
     context: {
@@ -91,10 +90,10 @@ export const PROJECTS: Project[] = [
       zh: '物流控股集團 · 企業與投資人關係網站',
     },
     summary: {
-      en: 'The group\'s public website: services, ESG, investor relations and news. The company\'s designer built 63 HTML pages, and I turned them into Angular one page at a time with an AI workflow I designed. It was done before I left, just not launched yet.',
-      zh: '集團的對外官網，包含服務、ESG、投資人關係與最新消息。公司設計師做好了 63 頁 HTML，我用自己設計的 AI 工作流，把它們一頁頁轉成 Angular。離職前已經做完，只是還沒上線。',
+      en: 'The group\'s public website: services, ESG, investor relations and news. The designer handed me 63 finished HTML pages, and I moved them into Angular one by one, with an AI workflow I set up myself. It was done before I left. It just hasn\'t launched yet.',
+      zh: '集團的對外官網，有服務、ESG、投資人關係和最新消息。設計師給了我 63 頁做好的 HTML，我用自己設計的 AI 工作流程，一頁一頁搬進 Angular。離職前就做完了，只是還沒上線。',
     },
-    stack: ['Angular 20', 'SSR / prerender', 'PrimeNG', 'Tailwind CSS v4', 'SCSS', 'Claude Code'],
+    stack: ['Angular 20', 'PrimeNG', 'Tailwind CSS', 'SCSS', 'Claude Code'],
     media: [
       {
         src: `${M('t3ex-website')}demo-desktop.mp4`,
@@ -113,35 +112,29 @@ export const PROJECTS: Project[] = [
     ],
     confidential: true,
     metrics: [
-      { value: '63', label: { en: 'designer HTML pages turned into Angular via a harness', zh: '頁設計師 HTML，透過 harness 轉成 Angular' } },
-      {
-        value: '7',
-        label: {
-          en: 'site sections: home, about, services, news, investor, ESG, other',
-          zh: '大區塊：首頁、關於、服務、新聞、投資人、ESG、其他',
-        },
-      },
+      { value: '63', label: { en: 'designer HTML pages moved into Angular', zh: '頁設計師 HTML，搬進 Angular' } },
+      { value: '3', label: { en: 'checks every phase had to pass', zh: '道檢查，每個階段都要過' } },
     ],
     sections: [
       {
         heading: { en: 'The brief', zh: '任務' },
         body: [
           {
-            en: 'The designer handed me a finished, approved site: 63 static HTML pages. I had to turn it into Angular (standalone components plus prerendering), and the layout and animations had to match the original exactly.',
-            zh: '設計師交來已經定稿的網站，一共 63 頁靜態 HTML。我要把它轉成 Angular（standalone component 加預先渲染），而且版面和動畫都要跟原稿一模一樣。',
+            en: 'The design was already approved: 63 static HTML pages. My job was to turn them into Angular without changing a thing. Same layout, same animations.',
+            zh: '設計已經定稿了，一共 63 頁靜態 HTML。我的任務是把它們轉成 Angular，而且什麼都不能變，版面一樣、動畫也一樣。',
           },
         ],
       },
       {
-        heading: { en: 'How I ran it', zh: '我怎麼執行' },
+        heading: { en: 'How I did it', zh: '我怎麼做' },
         body: [
           {
-            en: 'I designed a Claude harness spec. It spells out where folders, components and routes go; a DO-NOT-TOUCH list keeps the AI from editing the original HTML; and every phase starts with a checkpoint.',
-            zh: '我設計了一套 Claude harness 規格書，寫清楚資料夾、元件和路由要怎麼放；另外列了一份「不准動」清單，讓 AI 不會改到原始 HTML；每個階段開始前，都要先過一次檢查點。',
+            en: 'Before letting AI touch anything, I wrote it a rulebook (a harness spec): where folders, components and routes go, a do-not-touch list so it never edits the original HTML, and a checkpoint before every phase.',
+            zh: '在讓 AI 動手之前，我先幫它寫了一份規則書（harness 規格）：資料夾、元件、路由要放哪裡；一份「不准動」清單，讓它不會改到原始 HTML；還有每個階段開始前都要過的檢查點。',
           },
           {
-            en: 'Each phase had to pass three gates before moving on: a clean build, every route reachable, and a side-by-side visual check against the original HTML. After each phase, I made a commit and wrote a DEVLOG entry.',
-            zh: '每個階段都要通過三道關卡才能往下走：build 成功、每條路由都能開、和原始 HTML 並排比對畫面。每做完一個階段，就 commit 一次、寫一則 DEVLOG。',
+            en: 'Each phase had to pass three checks before moving on: the build works, every page opens, and it looks the same as the original side by side. Then I committed and wrote down what happened in a dev log.',
+            zh: '每個階段都要過三關才能往下走：build 成功、每一頁都打得開、跟原始 HTML 並排比對長得一樣。過了就 commit，再把過程記進開發日誌。',
           },
         ],
       },
@@ -150,7 +143,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'thailand-annual-event',
     title: { en: 'Annual Conference App', zh: '年會活動 App' },
-    kicker: { en: 'From zero Angular to shipped in a month', zh: '從零學 Angular 到一個月上線' },
+    kicker: { en: 'Learned Angular in two weeks, shipped in a month', zh: '兩週學會 Angular，一個月上線' },
     year: '2025',
     role: { en: 'Front-end Engineer', zh: '前端工程師' },
     context: {
@@ -158,8 +151,8 @@ export const PROJECTS: Project[] = [
       zh: '物流集團 · 曼谷年度合作夥伴大會',
     },
     summary: {
-      en: 'A mobile web app for an international partner conference. I spent two weeks teaching myself Angular, then built the front-end by myself in about a month.',
-      zh: '這是一場國際合作夥伴大會用的手機網頁 App。我花兩週自學 Angular，再用大約一個月，一個人把前端做完。',
+      en: 'A mobile web app for an international partner conference in Bangkok. I had never used Angular. I spent two weeks learning it, then built the whole front-end on my own in about a month.',
+      zh: '這是曼谷一場國際合作夥伴大會用的手機網頁 App。我之前沒碰過 Angular，花兩週自學，再用大約一個月，一個人把整個前端做完。',
     },
     stack: ['Angular', 'TypeScript', 'PrimeNG', 'Tailwind CSS', 'Swiper'],
     media: [
@@ -177,15 +170,15 @@ export const PROJECTS: Project[] = [
     confidential: true,
     metrics: [
       { value: '2 wks', label: { en: 'to learn Angular', zh: '學會 Angular' } },
-      { value: '~1 mo', label: { en: 'to ship the front-end solo', zh: '獨立完成前端' } },
+      { value: '~1 mo', label: { en: 'to build the front-end on my own', zh: '一個人做完前端' } },
     ],
     sections: [
       {
         heading: { en: 'The brief', zh: '任務' },
         body: [
           {
-            en: 'Guests from partner companies abroad needed one place to see their own agenda, rooms and tables during a three-day conference, mostly on their phones.',
-            zh: '來自海外合作夥伴的來賓，需要在三天的大會期間，用手機就能查到自己的議程、場地和桌號。',
+            en: 'Guests flew in from partner companies abroad for three days. They needed one place, on their phone, to check their agenda, rooms and table numbers.',
+            zh: '海外合作夥伴的來賓要來參加三天的大會，他們需要一個地方，用手機就能查自己的議程、場地和桌號。',
           },
         ],
       },
@@ -193,16 +186,16 @@ export const PROJECTS: Project[] = [
         heading: { en: 'What I built', zh: '我做了什麼' },
         body: [
           {
-            en: 'A passwordless login with email and date of birth, so guests never had to create an account.',
-            zh: '用 Email 加生日登入，來賓不需要另外註冊帳號。',
+            en: 'Guests sign in with their email and date of birth, so nobody has to create an account.',
+            zh: '來賓用 Email 加生日登入，不用另外註冊帳號。',
           },
           {
-            en: 'A day-by-day agenda with swipeable date tabs, and a detail page for every session with location, time, room, speaker and table number.',
-            zh: '可以左右滑動切換日期的議程，每個場次都有詳情頁，列出地點、時間、廳別、講者和桌號。',
+            en: 'An agenda you swipe through day by day. Tap any session to see where, when, which room, who is speaking and your table.',
+            zh: '議程可以左右滑動切換日期，點進任何一個場次，就看得到地點、時間、廳別、講者和自己的桌號。',
           },
           {
-            en: 'You can\'t reach the agenda without signing in; a route guard handles that. The layout was designed for phones first, with PrimeNG components and Tailwind CSS styling.',
-            zh: '沒登入就進不了議程頁，這是用 route guard 擋的。版面先為手機設計，元件用 PrimeNG，樣式用 Tailwind CSS。',
+            en: 'If you\'re not signed in, you can\'t open the agenda; a route guard takes care of that. Everything was designed for phones first.',
+            zh: '沒登入就進不了議程頁，這是用 route guard 擋的。整個版面都是先為手機設計。',
           },
         ],
       },
@@ -210,8 +203,8 @@ export const PROJECTS: Project[] = [
         heading: { en: 'What I learned', zh: '我學到的事' },
         body: [
           {
-            en: 'Building something that really had to launch forced me to understand Angular fast: built-in control flow like @if, the forms API, passing data between components with @Input and @Output, and handling async data with RxJS.',
-            zh: '做一個真的要上線的產品，逼著我很快搞懂 Angular：@if 這類內建流程控制、表單 API、元件之間用 @Input 和 @Output 傳資料，還有用 RxJS 處理非同步資料。',
+            en: 'A real launch date forced me to learn Angular fast: how to split a page into components, how to pass data between them, and how to get data from an API onto the screen.',
+            zh: '有一個真的要上線的日期壓著，逼我很快把 Angular 的基本功學起來：畫面怎麼拆成元件、元件之間怎麼傳資料、怎麼把 API 的資料顯示到畫面上。',
           },
         ],
       },
@@ -223,10 +216,10 @@ export const PROJECTS: Project[] = [
     kicker: { en: 'UI/UX for a travel-meetup app', zh: '旅行交友 App 的 UI/UX 設計' },
     year: '2026',
     role: { en: 'UI/UX Designer · Co-founder team', zh: 'UI/UX 設計 · 共同創辦團隊' },
-    context: { en: 'Side project with two co-founders · in development', zh: '與兩位共同創辦人的 side project · 開發中' },
+    context: { en: 'Side project with two co-founders · in development', zh: '跟兩位共同創辦人一起做的 side project · 開發中' },
     summary: {
-      en: 'An iOS app that matches travelers with locals for a coffee, a walk or a night out. I designed the whole product experience, from sign-up and ID verification to browsing, requests, chat and guided experiences.',
-      zh: '一個讓旅人和在地人約喝咖啡、散步或一起出門的 iOS App。我負責整個產品的 UI/UX，從註冊、身分驗證，到瀏覽、邀約、聊天和在地體驗。',
+      en: 'An iOS app that gets travelers and locals together for a coffee, a walk or a night out. I designed the whole experience: sign-up, ID check, browsing, requests, chat and local experiences.',
+      zh: '一個讓旅人跟在地人約出來喝咖啡、散步或一起出門的 iOS App。整個體驗都是我設計的：註冊、身分驗證、瀏覽、邀約、聊天，還有在地體驗。',
     },
     stack: ['Claude Design'],
     media: [
@@ -243,16 +236,16 @@ export const PROJECTS: Project[] = [
     ],
     confidential: false,
     metrics: [
-      { value: '2', label: { en: 'user types: Traveler and Local', zh: '種使用者：旅人與在地人' } },
-      { value: '4-digit', label: { en: 'code to verify every real-life meetup', zh: '碼確認每一次真實見面' } },
+      { value: '2', label: { en: 'kinds of users: travelers and locals', zh: '種使用者：旅人和在地人' } },
+      { value: '4', label: { en: 'digit code to confirm every real meetup', zh: '位數密碼，確認每一次真的見到面' } },
     ],
     sections: [
       {
         heading: { en: 'The idea', zh: '概念' },
         body: [
           {
-            en: 'Travelers want someone who knows the city. Locals enjoy showing it. Datebook gets them to meet up for a coffee or a walk, without the endless swiping.',
-            zh: '旅人想認識懂這座城市的人，在地人也樂意帶路。Datebook 讓雙方約出來見一面，喝杯咖啡或走一走，不用一直滑卡片。',
+            en: 'Travelers want someone who knows the city. Locals like showing it off. Datebook gets them to actually meet, for a coffee or a walk, without endless swiping.',
+            zh: '旅人想找懂這座城市的人，在地人也喜歡帶路。Datebook 讓兩邊真的約出來見面，喝杯咖啡、走一走，不用一直滑卡片。',
           },
         ],
       },
@@ -260,12 +253,12 @@ export const PROJECTS: Project[] = [
         heading: { en: 'Designing for trust', zh: '為信任而設計' },
         body: [
           {
-            en: 'Meeting a stranger needs trust, so it is built into the flow: a face scan verifies every account, ratings and meet counts sit on every profile, and both people confirm the meetup with a 4-digit code.',
-            zh: '和陌生人見面需要信任，所以我把它放進流程裡：每個帳號都要臉部驗證，個人頁一定看得到評分和見面次數，見面時雙方再用 4 位數密碼互相確認。',
+            en: 'Meeting a stranger takes trust, so I built it into the flow. Every account does a face scan. Every profile shows ratings and how many meetups they\'ve done. And when you meet, you both confirm with a 4-digit code.',
+            zh: '跟陌生人見面需要信任，所以我把信任放進流程裡：每個帳號都要做臉部驗證，個人頁一定看得到評分和見面次數，見面時雙方再用 4 位數密碼互相確認。',
           },
           {
-            en: 'Credits replace money, and you only earn them by meeting someone from a different city.',
-            zh: '用點數取代金錢交易，而且只有跟不同城市的人見面，才拿得到點數。',
+            en: 'No money changes hands. You earn credits, and only by meeting someone from a different city.',
+            zh: '這裡不用錢，用點數。而且只有跟不同城市的人見面，才拿得到點數。',
           },
         ],
       },
@@ -273,8 +266,8 @@ export const PROJECTS: Project[] = [
         heading: { en: 'Visual language', zh: '視覺語言' },
         body: [
           {
-            en: 'Mostly black and white with a single lime accent and big editorial headings. Cards lead with photos, so the first thing you see is people and places.',
-            zh: '以黑白為主，只用一個萊姆綠點綴，配上雜誌感的大標題。卡片以照片為主，打開第一眼先看到人和地方。',
+            en: 'Mostly black and white, one lime accent, big magazine-style headlines. Cards lead with photos, so the first thing you see is people and places.',
+            zh: '以黑白為主，只用一個萊姆綠點綴，配上雜誌感的大標題。卡片以照片為主，打開第一眼看到的是人和地方。',
           },
         ],
       },
@@ -285,13 +278,13 @@ export const PROJECTS: Project[] = [
     title: { en: 'AI Cut', zh: 'AI Cut 剪輯助手' },
     kicker: { en: 'An editing assistant for Premiere Pro', zh: 'Premiere Pro 剪輯助手' },
     year: '2026',
-    role: { en: 'Designer & Developer (personal project)', zh: '設計與開發（個人專案）' },
-    context: { en: 'Built for my own content production', zh: '為自己的影音創作而做' },
+    role: { en: 'Product design, built with Claude Code (personal project)', zh: '產品設計，用 Claude Code 開發（個人專案）' },
+    context: { en: 'Built for my own videos', zh: '為自己的影片而做' },
     summary: {
-      en: 'Editing talking-head videos meant hours of cutting silences and typing captions. AI Cut handles the boring part: it detects silences for me to review, generates Traditional Chinese captions, and suggests short-form clips.',
-      zh: '剪口播影片，最花時間的是剪掉停頓和打字幕。AI Cut 把這些無聊的工作接過去：找出無聲片段讓我確認、產生繁體中文字幕，還會建議可以剪成短影音的段落。',
+      en: 'Editing talking-head videos used to mean hours of cutting pauses and typing captions. AI Cut takes over the boring part. It finds the silences for me to check, writes Traditional Chinese captions, and suggests clips for short-form videos.',
+      zh: '剪口播影片，最花時間的是剪掉停頓和打字幕。AI Cut 把這些無聊的事接過去：找出沒聲音的片段讓我確認、產生繁體中文字幕，還會建議哪些段落可以剪成短影音。',
     },
-    stack: ['Claude Code (AI-assisted)', 'Premiere Pro CEP', 'JavaScript', 'Python', 'FFmpeg'],
+    stack: ['Claude Code', 'Premiere Pro plugin'],
     media: [
       {
         src: `${M('ai-cut')}demo.mp4`,
@@ -311,8 +304,8 @@ export const PROJECTS: Project[] = [
         heading: { en: 'The pain', zh: '痛點' },
         body: [
           {
-            en: 'Existing tools either sat behind subscriptions or handled Traditional Chinese poorly. I wanted something that fit my exact workflow.',
-            zh: '現有工具不是要訂閱，就是對繁體中文支援不好。我想要一個完全符合自己流程的工具。',
+            en: 'The tools out there either wanted a monthly subscription or were bad at Traditional Chinese. So I thought: why not build one that fits exactly how I edit?',
+            zh: '市面上的工具，不是要月費，就是繁體中文做得不好。所以我想：為什麼不自己做一個，完全照我剪片的習慣來？',
           },
         ],
       },
@@ -320,19 +313,28 @@ export const PROJECTS: Project[] = [
         heading: { en: 'How it works', zh: '怎麼運作' },
         body: [
           {
-            en: 'A review window shows the waveform with every silence marked in red. I can scrub, preview with silences skipped, and click any region to keep it. Confirming splits the timeline and selects the silent clips, so one keystroke deletes them.',
-            zh: '審查視窗會顯示波形，無聲片段標成紅色。可以拖曳預覽、開啟「跳過無聲」直接聽剪完的節奏，點任何一段就能改成保留。按下確認後，時間軸會在無聲處切開並自動選取，一個按鍵就能刪掉。',
+            en: 'A review window shows the audio waveform with every silence marked in red. I can scrub through it, play it back with the silences skipped, and click any red part to keep it. When I confirm, it cuts the timeline and selects all the silent clips, so one key deletes them.',
+            zh: '審查視窗會顯示聲音的波形，沒聲音的地方標成紅色。我可以拖著預覽，也可以開「跳過無聲」直接聽剪完的節奏，哪一段想留就點一下。按下確認，時間軸就會在無聲處切開並全選，按一個鍵就刪掉。',
           },
           {
-            en: 'Captions are generated in Traditional Chinese and land on the timeline as an editable caption track. A shorts mode exports 9:16 clips with burned-in captions.',
-            zh: '字幕以繁體中文產生，直接變成時間軸上可編輯的字幕軌。短影音模式會輸出字幕燒好的 9:16 影片。',
+            en: 'Captions come out in Traditional Chinese and land on the timeline as a track I can still edit. There\'s also a shorts mode that exports 9:16 clips with the captions burned in.',
+            zh: '字幕直接用繁體中文產生，變成時間軸上一條還能編輯的字幕軌。另外有短影音模式，會輸出字幕已經壓好的 9:16 影片。',
+          },
+        ],
+      },
+      {
+        heading: { en: 'How I built it', zh: '我怎麼做的' },
+        body: [
+          {
+            en: 'I designed how it works and how it looks, and wrote the code together with Claude Code. My part was deciding what to build, testing it on my own videos, and sending it back whenever something felt wrong.',
+            zh: '怎麼運作、長什麼樣子是我設計的，程式是跟 Claude Code 一起寫的。我負責決定要做什麼，拿自己的影片實際測，哪裡不順就退回去改。',
           },
         ],
       },
       {
         heading: { en: 'What\'s next', zh: '下一步' },
         body: [
-          { en: 'Still refining the UI; it will be open-sourced on GitHub.', zh: '還在調整介面，之後會放上 GitHub 開源。' },
+          { en: 'I\'m still polishing the UI. After that, it goes open source on GitHub.', zh: '介面還在調，之後會放上 GitHub 開源。' },
         ],
       },
     ],
@@ -342,13 +344,13 @@ export const PROJECTS: Project[] = [
     title: { en: 'Comment Pilot', zh: 'Comment Pilot' },
     kicker: { en: 'Instagram comment-to-DM automation', zh: 'IG 留言自動私訊工具' },
     year: '2026',
-    role: { en: 'Designer & Developer (personal project)', zh: '設計與開發（個人專案）' },
-    context: { en: 'Built for my Instagram channel', zh: '為自己的 IG 頻道而做' },
+    role: { en: 'Product design, built with Claude Code (personal project)', zh: '產品設計，用 Claude Code 開發（個人專案）' },
+    context: { en: 'Built for my Instagram account', zh: '為自己的 IG 帳號而做' },
     summary: {
-      en: 'A desktop app that watches Instagram comments for a keyword and replies with a DM containing link buttons, a self-hosted alternative to ManyChat. No monthly fee, no contact limit, and all data stays on my own computer.',
-      zh: '一個桌面 App：有人在 IG 留言關鍵字，就自動私訊他，私訊可以帶按鈕連結，功能類似 ManyChat。不收月費、不限聯絡人數，資料全部存在自己的電腦。',
+      en: 'A desktop app that works like ManyChat. When someone comments a keyword on my Instagram post, it sends them a DM with link buttons. No monthly fee, and all the data stays on my own computer.',
+      zh: '一個像 ManyChat 的桌面 App：有人在我的 IG 貼文留言關鍵字，它就自動私訊對方，訊息裡可以放按鈕連結。不用月費，資料也全部留在自己的電腦。',
     },
-    stack: ['Claude Code (AI-assisted)', 'Electron', 'JavaScript', 'Instagram Graph API'],
+    stack: ['Claude Code', 'Electron', 'Instagram API'],
     media: [
       {
         src: `${M('comment-pilot')}demo.mp4`,
@@ -368,8 +370,8 @@ export const PROJECTS: Project[] = [
         heading: { en: 'Why I built it', zh: '為什麼做' },
         body: [
           {
-            en: 'I wanted the ManyChat workflow without being locked into another subscription, and I wanted to own my audience data.',
-            zh: '我想要 ManyChat 的流程，但不想再多綁一個訂閱，也想把受眾資料留在自己手上。',
+            en: 'I wanted the ManyChat workflow without paying for one more subscription. And I wanted my audience data to stay with me.',
+            zh: '我想要 ManyChat 那套流程，但不想再多付一個訂閱，也想把受眾資料留在自己手上。',
           },
         ],
       },
@@ -377,25 +379,25 @@ export const PROJECTS: Project[] = [
         heading: { en: 'How it works', zh: '怎麼運作' },
         body: [
           {
-            en: 'An automation is a trigger (selected posts or the latest ten), an optional public reply, and a DM with link buttons. A live preview on the right shows exactly what the follower will see.',
-            zh: '一個自動化由三部分組成：觸發（指定貼文或最近 10 則）、選用的公開回覆、帶按鈕的私訊。右側的即時預覽，就是對方實際會看到的畫面。',
+            en: 'Each automation has three parts: which posts to watch (ones I pick, or the latest ten), an optional public reply, and the DM with buttons. A live preview on the right shows exactly what the person will get.',
+            zh: '每個自動化有三個部分：要盯哪些貼文（自己挑，或最近 10 則）、要不要公開回覆、還有帶按鈕的私訊。右邊的即時預覽，就是對方實際會收到的樣子。',
           },
           {
-            en: 'Keyword matching ignores case and full-width characters. Each person gets the DM once, failed sends retry three times, and the access token renews itself every 30 days.',
-            zh: '關鍵字比對不分大小寫與全形半形。每個人只會收到一次，失敗會自動重試 3 次，Token 每 30 天自動延長。',
+            en: 'Keywords match whether they\'re typed in upper or lower case, full-width or half-width. Each person only gets the DM once, and if sending fails, it tries again, up to three times.',
+            zh: '關鍵字不管大小寫、全形半形都對得到。每個人只會收到一次，發送失敗會自動再試，最多 3 次。',
           },
           {
-            en: 'It polls the official Graph API instead of using webhooks, so there is no server to run. Comments made while the app was closed are picked up within seven days.',
-            zh: '透過官方 Graph API 定時讀取，不用 Webhook，也就不需要架伺服器。程式關掉期間的留言，7 天內重新打開都會補發。',
+            en: 'Instead of waiting for Instagram to notify a server, the app checks for new comments every so often. So there\'s no server to run. If the app was closed, it catches up on the last seven days of comments when I open it again.',
+            zh: '它不是等 IG 通知伺服器，而是自己每隔一段時間去問有沒有新留言，所以不用架伺服器。程式關掉的那段時間，重新打開時會把 7 天內的留言補發。',
           },
         ],
       },
       {
-        heading: { en: 'Privacy by default', zh: '預設保護隱私' },
+        heading: { en: 'How I built it', zh: '我怎麼做的' },
         body: [
           {
-            en: 'Tokens and collected emails are encrypted with the operating system\'s keychain, so copying the data file elsewhere reveals nothing.',
-            zh: 'Token 和收集到的 Email 都用作業系統的金鑰加密，資料檔就算被複製走也讀不出內容。',
+            en: 'Same as AI Cut: I designed the flows and screens, and wrote the code together with Claude Code. Login tokens and collected emails are locked with the computer\'s own built-in encryption, so the data file is useless on any other machine.',
+            zh: '跟 AI Cut 一樣，流程和畫面是我設計的，程式是跟 Claude Code 一起寫的。登入用的 Token 和收集到的 Email，都用電腦內建的加密功能鎖起來，資料檔複製到別台電腦也打不開。',
           },
         ],
       },
@@ -408,24 +410,24 @@ export const OTHER_WORK: OtherWork[] = [
   {
     title: 'T3CO Website',
     note: {
-      en: 'Coworking-space website (ASP.NET MVC): took over maintenance with the marketing team, contributing to +20% new customers month over month',
-      zh: '共享辦公空間官網（ASP.NET MVC）：接手維護並配合行銷團隊改版，帶動新客戶月增 20%',
+      en: 'Coworking-space website (ASP.NET MVC). Took over maintenance and shipped updates with the marketing team; new customers grew 20% month over month in that period',
+      zh: '共享辦公空間官網（ASP.NET MVC）：接手維護，配合行銷團隊改版，期間新客戶月增 20%',
     },
     year: '2025 – 2026',
   },
   {
     title: 'WMS',
     note: {
-      en: 'Warehouse management system, taken over mid-project',
-      zh: '倉儲管理系統，專案中途接手',
+      en: 'Warehouse management system, joined halfway through the project',
+      zh: '倉儲管理系統，專案做到一半接手',
     },
     year: '2025',
   },
   {
     title: 'T3CO Monitor',
     note: {
-      en: 'Digital signage for the coworking space: content updates and AI-retouched photography',
-      zh: '共享辦公空間的電子看板：內容更新與 AI 修圖',
+      en: 'Digital signage for the coworking space: kept the content updated and retouched photos with AI',
+      zh: '共享辦公空間的電子看板：更新內容、用 AI 修照片',
     },
     year: '2026',
   },

@@ -20,11 +20,11 @@ export const EXPERIENCE: { period: string; org: Txt; role: Txt; place: Txt; poin
   {
     period: '2026.10 –',
     org: { en: 'Independent', zh: '自主開發' },
-    role: { en: 'Building tools & portfolio', zh: '開發工具與作品集' },
+    role: { en: 'Building tools & this portfolio', zh: '開發工具與作品集' },
     place: { en: 'Taipei', zh: '台北' },
     points: [
-      { en: 'Built AI Cut and Comment Pilot, two tools I use every day.', zh: '做出 AI Cut 和 Comment Pilot 兩個自己每天在用的工具。' },
-      { en: 'Building this site, next up: its back-end.', zh: '打造這個作品集網站，下一步做後端。' },
+      { en: 'Built AI Cut and Comment Pilot, two tools I use every day.', zh: '做出 AI Cut 和 Comment Pilot，兩個我每天都在用的工具。' },
+      { en: 'Built this site. Next up: its back-end.', zh: '做了這個作品集網站，下一步是幫它加上後端。' },
     ],
   },
   {
@@ -33,10 +33,10 @@ export const EXPERIENCE: { period: string; org: Txt; role: Txt; place: Txt; poin
     role: { en: 'Front-end Engineer & UI/UX · MIS', zh: '前端工程師 兼 UI/UX · 資訊部' },
     place: { en: 'Taipei', zh: '台北' },
     points: [
-      { en: 'Designed the UI/UX of the group information platform: audited a 75-page prototype into 10 layout archetypes and a 4-role permission matrix.', zh: '負責集團資訊整合平台的 UI/UX 設計：把 75 頁原型整理成 10 種版型和 4 種角色的權限矩陣。' },
-      { en: 'Learned Angular in two weeks and shipped the annual conference app solo in about a month.', zh: '兩週學會 Angular，約一個月獨立完成年會 App。' },
-      { en: 'Migrated the 63-page corporate website to Angular with an AI-assisted workflow.', zh: '用 AI 分階段工作流，把 63 頁官網搬進 Angular。' },
-      { en: 'Maintained the T3CO website (ASP.NET MVC), contributing to +20% new customers month over month.', zh: '維護 T3CO 官網（ASP.NET MVC），帶動新客戶月增 20%。' },
+      { en: 'Designed the UI/UX of the group\'s internal platform: boiled 75 prototype pages down to 10 layouts, plus a permission table for 4 roles.', zh: '負責集團內部平台的 UI/UX：把 75 頁原型整理成 10 種版型，加上 4 種角色的權限表。' },
+      { en: 'Learned Angular in two weeks, then built the conference app\'s front-end on my own in about a month.', zh: '兩週學會 Angular，再用大約一個月，一個人做完年會 App 的前端。' },
+      { en: 'Moved the 63-page corporate website into Angular, with an AI workflow I set up.', zh: '用自己設計的 AI 工作流程，把 63 頁官網搬進 Angular。' },
+      { en: 'Maintained the T3CO website (ASP.NET MVC) and shipped the marketing team\'s updates; new customers grew 20% month over month in that period.', zh: '維護 T3CO 官網（ASP.NET MVC），配合行銷團隊改版，期間新客戶月增 20%。' },
     ],
   },
   {
@@ -45,7 +45,7 @@ export const EXPERIENCE: { period: string; org: Txt; role: Txt; place: Txt; poin
     role: { en: 'Front-end Trainee', zh: '前端培訓生' },
     place: { en: 'Tainan', zh: '台南' },
     points: [
-      { en: 'HTML, SCSS, JavaScript, Tailwind and Vue.js through real client pages.', zh: '在實際案子中學會 HTML、SCSS、JavaScript、Tailwind 和 Vue.js。' },
+      { en: 'Learned HTML, SCSS, JavaScript, Tailwind and Vue.js by building real client pages.', zh: '從實際的客戶案子裡，學會 HTML、SCSS、JavaScript、Tailwind 和 Vue.js。' },
     ],
   },
   {
@@ -54,7 +54,7 @@ export const EXPERIENCE: { period: string; org: Txt; role: Txt; place: Txt; poin
     role: { en: 'Interior Design Assistant', zh: '室內設計助理' },
     place: { en: 'Tainan', zh: '台南' },
     points: [
-      { en: 'Worked between clients, vendors and contractors, learning to talk with experts from very different fields and keep a project moving.', zh: '在客戶、廠商和工班之間協調，學會和不同領域的專家溝通，讓專案順利推進。' },
+      { en: 'Worked between clients, suppliers and contractors. Learned how to talk with experts from very different fields and keep a project moving.', zh: '在客戶、廠商和工班之間協調，學會跟完全不同領域的專家溝通，讓案子順利往前走。' },
     ],
   },
 ];
@@ -69,8 +69,8 @@ export const COMMUNITIES: { name: string; role: Txt; since: string; body: Txt; t
     role: { en: 'Creator · AI on Instagram', zh: '經營者 · AI 技術 IG' },
     since: '2026.10 –',
     body: {
-      en: 'I run @watson_podcast on Instagram, where I talk about AI tools and techniques and share what I learn along the way. It has about 3,300 followers so far.',
-      zh: '我經營 IG 帳號 @watson_podcast，講 AI 技術，也把自己持續學到的東西分享出來。目前大約 3,300 人追蹤。',
+      en: 'I run @watson_podcast on Instagram, where I talk about AI tools and share what I\'m learning as I go. Over 3,000 people follow along.',
+      zh: '我經營 IG @watson_podcast，聊 AI 工具，也把自己一路學到的東西分享出來。目前有超過 3,000 人追蹤。',
     },
     tags: ['@watson_podcast', 'AI', 'Reels'],
     photo: '/media/about/quchengshi.webp',
@@ -81,8 +81,8 @@ export const COMMUNITIES: { name: string; role: Txt; since: string; body: Txt; t
     role: { en: 'Co-organizer · fitness community', zh: '共同經營者 · 運動社群' },
     since: '2026 –',
     body: {
-      en: 'I co-organize FitFam, a fitness group that trains together every week: running, HIIT and yoga. Helping run it means planning sessions, keeping people showing up, and making hard training fun.',
-      zh: '我是 FitFam 運動團的共同經營者，每週固定一起訓練：跑步、HIIT、瑜伽。經營社群要排課、讓大家持續出現，也要讓辛苦的訓練變好玩。',
+      en: 'I co-run FitFam, a group that trains together every week: running, HIIT and yoga. The job is planning sessions, getting people to keep showing up, and making hard workouts fun.',
+      zh: '我是 FitFam 運動團的共同經營者，大家每週一起練跑步、HIIT、瑜伽。要做的事是排課、讓大家願意一直來，還有把很累的訓練變好玩。',
     },
     tags: ['Running', 'HIIT', 'Yoga'],
     photo: '/media/about/fitfam.webp',
@@ -92,53 +92,53 @@ export const COMMUNITIES: { name: string; role: Txt; since: string; body: Txt; t
 /** 關於我：熱愛學習 */
 export const LEARNING: Txt[] = [
   {
-    en: 'Taught myself to code for 1 year and 3 months, coming from a design degree, until I landed my first front-end job.',
-    zh: '設計系畢業，自學寫程式 1 年 3 個月，拿到第一份前端工作。',
+    en: 'Coming from a design degree, I spent 15 months learning front-end, on my own and as a studio trainee, before my first engineering job.',
+    zh: '設計系畢業後，我花了 1 年 3 個月學前端，自學加上在工作室當培訓生，才拿到第一份工程師工作。',
   },
   {
-    en: 'Learned Angular in two weeks to ship a conference app, and picked up ASP.NET MVC on the job when I took over a live website.',
-    zh: '為了做年會 App，兩週學會 Angular；接手正在運作的官網時，邊做邊學 ASP.NET MVC。',
+    en: 'When I took over a live website built with ASP.NET MVC, I learned it on the job.',
+    zh: '接手一個用 ASP.NET MVC 做的線上網站，就邊做邊學。',
   },
   {
-    en: 'Now learning back-end architecture by building this site\'s next version, and improving my English for international work.',
-    zh: '現在用這個網站的下一版練習後端架構，同時加強英文，準備走向國際。',
+    en: 'Now I\'m learning back-end by building the next version of this site, and working on my English for international teams.',
+    zh: '現在用這個網站的下一版學後端，同時練英文，準備跟國際團隊合作。',
   },
   {
-    en: 'I write down everything I learn in a dev log, so each project leaves notes the next one can use.',
-    zh: '學到的東西我都寫進開發日誌，讓每個專案都留下下一個專案用得上的筆記。',
+    en: 'I write down what I learn in a dev log, so every project leaves notes the next one can use.',
+    zh: '學到的東西我都寫進開發日誌，讓每個專案都留下下一個專案用得到的筆記。',
   },
 ];
 
-/** 關於我：技能總覽 */
+/**
+ * 關於我：技能總覽
+ * 規則：只放實際用過、能深入說明的技術。新技術先學會，再加進來。
+ */
 export const CAPABILITIES: { title: Txt; items: Txt[] }[] = [
   {
     title: { en: 'Design', zh: '設計' },
     items: [
       { en: 'UI/UX for complex internal tools', zh: '複雜內部系統的 UI/UX' },
-      { en: 'Design systems & tokens', zh: '設計系統與 Design Token' },
+      { en: 'Turning messy screens into a few reusable layouts', zh: '把雜亂的畫面整理成幾種可重複用的版型' },
       { en: 'Prototyping in Claude Design', zh: '用 Claude Design 做原型' },
     ],
   },
   {
     title: { en: 'Front-end', zh: '前端' },
     items: [
-      { en: 'Angular (standalone components, signals)', zh: 'Angular（standalone component、signals）' },
-      { en: 'TypeScript, SCSS, Tailwind', zh: 'TypeScript、SCSS、Tailwind' },
-      { en: 'RxJS, PrimeNG', zh: 'RxJS、PrimeNG' },
+      { en: 'Angular, TypeScript', zh: 'Angular、TypeScript' },
+      { en: 'SCSS, Tailwind CSS', zh: 'SCSS、Tailwind CSS' },
+      { en: 'PrimeNG', zh: 'PrimeNG' },
     ],
   },
   {
-    title: { en: 'Back-end (growing)', zh: '後端（學習中）' },
-    items: [
-      { en: 'Maintaining ASP.NET MVC sites', zh: '維護 ASP.NET MVC 網站' },
-      { en: 'SQL basics', zh: 'SQL 基礎' },
-    ],
+    title: { en: 'Back-end (learning)', zh: '後端（學習中）' },
+    items: [{ en: 'Maintaining an ASP.NET MVC site', zh: '維護 ASP.NET MVC 網站' }],
   },
   {
     title: { en: 'AI workflow', zh: 'AI 協作' },
     items: [
-      { en: 'Writing harness specs for Claude Code', zh: '撰寫 Claude Code 的 harness 規格書' },
-      { en: 'Building my own tools with AI', zh: '和 AI 一起開發自己的工具' },
+      { en: 'Writing rulebooks (harness specs) for Claude Code', zh: '幫 Claude Code 寫規則書（harness 規格）' },
+      { en: 'Building my own tools with AI', zh: '跟 AI 一起做自己要用的工具' },
     ],
   },
 ];

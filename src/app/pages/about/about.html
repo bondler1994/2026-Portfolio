@@ -1,54 +1,59 @@
 <section class="intro container" aria-labelledby="about-title">
-  <h1 id="about-title" class="sr-only">{{ i18n.t('about.eyebrow') }} · {{ site.name }}</h1>
   <figure class="portrait">
     <img [src]="portrait" [alt]="site.name" width="1024" height="1229" fetchpriority="high" />
   </figure>
-  <div class="intro__main">
-<section class="block" aria-labelledby="exp-title">
-  <h2 id="exp-title" class="label block__head" data-reveal>{{ i18n.t('about.experience') }}</h2>
-  <div class="tl">
-  <i class="tl__track" aria-hidden="true"></i>
-  <i class="tl__line" aria-hidden="true"></i>
-  <ol class="tl__list">
-    @for (e of experience; track e.period) {
-      <li class="tl__item" data-reveal>
-        <span class="label tl__period">{{ e.period }}</span>
-        <i class="tl__dot" aria-hidden="true"></i>
-        <div class="tl__body">
-          <h3 class="tl__org">{{ i18n.tr(e.org) }}</h3>
-          <p class="label tl__role">{{ i18n.tr(e.role) }} · {{ i18n.tr(e.place) }}</p>
-          <ul class="tl__points">
-            @for (pt of e.points; track $index) {
-              <li>{{ i18n.tr(pt) }}</li>
-            }
-          </ul>
-        </div>
-      </li>
-    }
-    <li class="tl__item tl__item--edu" data-reveal>
-      <span class="label tl__period">{{ i18n.t('about.education') }}</span>
-      <i class="tl__dot" aria-hidden="true"></i>
-      <div class="tl__body"><h3 class="tl__org">{{ i18n.tr(education) }}</h3></div>
-    </li>
-  </ol>
-  </div>
-</section>
 
-<section class="block" aria-labelledby="skills-title">
-  <h2 id="skills-title" class="label block__head" data-reveal>{{ i18n.t('about.skills') }}</h2>
-  <div class="skills">
-    @for (s of skills; track $index) {
-      <div class="skills__col" data-reveal>
-        <h3 class="skills__title">{{ i18n.tr(s.title) }}</h3>
-        <ul>
-          @for (item of s.items; track $index) {
-            <li>{{ i18n.tr(item) }}</li>
+  <div class="intro__main">
+    <header class="hello" data-reveal>
+      <h1 id="about-title" class="hello__title">{{ i18n.t('about.title') }}</h1>
+      <p class="hello__lede">{{ i18n.t('about.lede') }}</p>
+    </header>
+
+    <section class="block" aria-labelledby="exp-title">
+      <h2 id="exp-title" class="label block__head" data-reveal>{{ i18n.t('about.experience') }}</h2>
+      <div class="tl">
+        <i class="tl__track" aria-hidden="true"></i>
+        <i class="tl__line" aria-hidden="true"></i>
+        <ol class="tl__list">
+          @for (e of experience; track e.period) {
+            <li class="tl__item" data-reveal>
+              <span class="label tl__period">{{ e.period }}</span>
+              <i class="tl__dot" aria-hidden="true"></i>
+              <div class="tl__body">
+                <h3 class="tl__org">{{ i18n.tr(e.org) }}</h3>
+                <p class="label tl__role">{{ i18n.tr(e.role) }} · {{ i18n.tr(e.place) }}</p>
+                <ul class="tl__points">
+                  @for (pt of e.points; track $index) {
+                    <li>{{ i18n.tr(pt) }}</li>
+                  }
+                </ul>
+              </div>
+            </li>
           }
-        </ul>
+          <li class="tl__item tl__item--edu" data-reveal>
+            <span class="label tl__period">{{ i18n.t('about.education') }}</span>
+            <i class="tl__dot" aria-hidden="true"></i>
+            <div class="tl__body"><h3 class="tl__org">{{ i18n.tr(education) }}</h3></div>
+          </li>
+        </ol>
       </div>
-    }
-  </div>
-</section>
+    </section>
+
+    <section class="block" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="label block__head" data-reveal>{{ i18n.t('about.skills') }}</h2>
+      <div class="skills">
+        @for (s of skills; track $index) {
+          <div class="skills__col" data-reveal>
+            <h3 class="skills__title">{{ i18n.tr(s.title) }}</h3>
+            <ul>
+              @for (item of s.items; track $index) {
+                <li>{{ i18n.tr(item) }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
   </div>
 </section>
 
@@ -58,14 +63,16 @@
     @for (c of communities; track c.name) {
       <li class="comm__row" data-reveal>
         <div class="comm__name">
-          <span class="huge" #n="appScramble" [appScramble]="c.name" scrambleOn="hover"></span>
+          <span class="huge" [appScramble]="c.name" scrambleOn="hover"></span>
           <span class="label">{{ i18n.tr(c.role) }} · {{ c.since }}</span>
         </div>
         <div class="comm__body">
           @if (c.photo) {
             <figure class="comm__photo" [class.comm__photo--square]="c.link">
               @if (c.link) {
-                <a [href]="c.link" target="_blank" rel="noopener"><img [src]="c.photo" [alt]="c.name" loading="lazy" /></a>
+                <a [href]="c.link" target="_blank" rel="noopener noreferrer">
+                  <img [src]="c.photo" [alt]="c.name + ' · Instagram'" loading="lazy" width="1080" height="1080" />
+                </a>
               } @else {
                 <img [src]="c.photo" [alt]="c.name" loading="lazy" width="1328" height="981" />
               }

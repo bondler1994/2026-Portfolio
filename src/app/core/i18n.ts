@@ -17,6 +17,7 @@ const UI = {
   'nav.contact': { en: 'Contact', zh: '聯絡' },
   'nav.about': { en: 'About', zh: '關於' },
   'nav.home': { en: 'Home', zh: '首頁' },
+  'nav.label': { en: 'Main', zh: '主選單' },
   'lang.switchLabel': { en: 'Language: English. Switch to Chinese', zh: '語言：中文，切換成英文' },
   'skip': { en: 'Skip to content', zh: '跳到主要內容' },
 
@@ -24,18 +25,18 @@ const UI = {
   'home.title1': { en: 'From design to code,', zh: '從設計到前端，' },
   'home.title2': { en: 'I own it all.', zh: '一手包辦。' },
   'home.lede': {
-    en: 'Design school, self-taught code, and most recently the only front-end and UI/UX person on a logistics group\'s internal platform. I turn messy tools into calm, consistent products.',
-    zh: '設計系出身、自學寫程式，上一份工作是物流集團內部平台唯一的前端兼 UI/UX。我擅長把雜亂的系統，整理成清楚、一致的產品。',
+    en: 'Design school, self-taught code. At my last job, at a logistics group, I designed the UI/UX of its internal platform and built Angular front-ends for its conference app and corporate site. I like turning messy tools into calm, consistent products.',
+    zh: '設計系出身，自學寫程式。上一份工作在物流集團，我負責內部平台的 UI/UX，也用 Angular 做了年會 App 和集團官網。我喜歡把雜亂的系統，整理成清楚、一致的產品。',
   },
   'home.ctaWork': { en: 'See selected work', zh: '看作品' },
   'home.ctaContact': { en: 'Get in touch', zh: '聯絡我' },
   'home.ctaAbout': { en: 'More about me', zh: '更多關於我' },
 
   'about.eyebrow': { en: 'About', zh: '關於我' },
-  'about.title': { en: 'Designer by training, engineer by obsession.', zh: '設計出身，因為著迷成了工程師。' },
+  'about.title': { en: 'Designer by training, engineer by obsession.', zh: '學設計出身，後來迷上寫程式。' },
   'about.lede': {
-    en: 'I\'m Watson, a front-end engineer and UI/UX designer in Taipei. I care about the space between a design file and working code, and I like owning both. Outside work I help run a fitness community and keep learning.',
-    zh: '我是 Watson，台北的前端工程師，也做 UI/UX 設計。我在意設計稿和程式碼之間的那段距離，也喜歡兩邊都自己來。工作之外，我和夥伴一起經營運動社群，也一直在學新東西。',
+    en: 'I\'m Watson, a front-end engineer in Taipei who also does UI/UX. There\'s always a gap between a design file and working code. I care about that gap, and I like owning both sides. Outside work, I help run a fitness group and keep learning new things.',
+    zh: '我是 Watson，在台北做前端，也做 UI/UX 設計。設計稿跟程式碼之間常常有一段落差，我在意這段，也喜歡兩邊都自己來。工作之外，我跟夥伴一起經營運動社群，也一直在學新東西。',
   },
   'about.experience': { en: 'Experience', zh: '工作經歷' },
   'about.education': { en: 'Education', zh: '學歷' },
@@ -53,9 +54,12 @@ const UI = {
   'detail.stack': { en: 'Stack', zh: '技術' },
   'detail.confidential': {
     en: 'Client work. Screens are recreated or redacted with sample data to protect confidential information.',
-    zh: '公司專案：畫面已改用假資料重建或遮蔽，保護機密資訊。',
+    zh: '公司專案：畫面用假資料重建或遮掉，保護機密。',
   },
   'detail.enlarge': { en: 'View larger', zh: '放大檢視' },
+  'detail.demos': { en: 'Demos', zh: '作品錄影' },
+  'detail.metrics': { en: 'Key numbers', zh: '關鍵數字' },
+  'detail.more': { en: 'More projects', zh: '更多作品' },
   'detail.close': { en: 'Close', zh: '關閉' },
   'detail.allWork': { en: 'All work', zh: '全部作品' },
   'detail.next': { en: 'Next', zh: '下一個' },
@@ -66,11 +70,12 @@ const UI = {
   'contact.title': { en: 'Hiring or have a project? Let\'s talk.', zh: '有職缺或案子，歡迎找我聊。' },
   'contact.lede': {
     en: 'Open to front-end and design-engineer roles, remote or in Taipei, and to freelance projects.',
-    zh: '正在尋找前端或設計工程師的職缺（遠端或台北），也接案。',
+    zh: '正在找前端或設計工程師的工作（遠端或台北），也接案。',
   },
   'contact.sayHello': { en: 'Say hello', zh: '寄信給我' },
   'contact.open': { en: 'Open', zh: '開啟' },
 
+  'notFound.code': { en: 'Error 404', zh: '錯誤 404' },
   'notFound.title': { en: 'Page not found', zh: '找不到這一頁' },
   'notFound.back': { en: '← Back home', zh: '← 回到首頁' },
 } satisfies Record<string, Txt>;
