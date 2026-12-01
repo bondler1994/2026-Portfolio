@@ -20,7 +20,7 @@ export const PROJECTS: Project[] = [
     },
     summary: {
       en: 'An internal platform that brings the group\'s scattered systems into one place. I owned the UI/UX end to end.',
-      zh: '把集團分散在各處的系統整合到同一個平台。我負責完整的 UI/UX。',
+      zh: '處理台驊集團各部門資料，把分散在各處的系統整合到同一個平台。',
     },
     stack: ['Claude Design'],
     media: [
@@ -39,10 +39,8 @@ export const PROJECTS: Project[] = [
     metrics: [
       { value: '75', label: { en: 'prototype pages audited', zh: '頁原型逐一盤點' } },
       { value: '10', label: { en: 'layout archetypes extracted', zh: '種版型歸納' } },
-      { value: '4', label: { en: 'user roles mapped in a UI behaviour matrix', zh: '種角色的 UI 行為矩陣' } },
-      { value: '3', label: { en: 'layers of design tokens', zh: '層 Design Token' } },
-      { value: '44', label: { en: 'affiliated companies on one platform', zh: '家關係企業整合在同一平台' } },
-      { value: '95', label: { en: 'locations worldwide', zh: '個全球據點' } },
+      { value: '4', label: { en: 'user roles mapped in a role-permission matrix', zh: '種角色的權限矩陣' } },
+      { value: '2', label: { en: 'layers of design tokens', zh: '層 Design Token' } },
     ],
     sections: [
       {
@@ -58,12 +56,12 @@ export const PROJECTS: Project[] = [
         heading: { en: 'From 75 pages to 10 archetypes', zh: '從 75 頁到 10 種版型' },
         body: [
           {
-            en: 'I audited a 75-page prototype and grouped every screen by structure rather than content. That produced 10 layout archetypes, so new features start from a proven layout instead of a blank page.',
-            zh: '我把 75 頁原型逐一盤點，依「結構」而不是「內容」分類，整理出 10 種版型。之後的新功能都從驗證過的版型開始，不必面對一張白紙。',
+            en: 'I went through all 75 prototype pages one by one. Ignoring what each page said, I looked only at how it was laid out, and ended up with 10 layout types. Every new feature now starts from one of them instead of from scratch.',
+            zh: '我把 75 頁原型一頁一頁看過，不管頁面寫什麼，只看它的骨架怎麼排，最後歸納出 10 種版型。之後要做新功能，直接從這 10 種挑一個開始，不用每次從零設計。',
           },
           {
-            en: 'A behaviour matrix defined what each of the 4 user roles can see and do on every archetype, which removed a whole class of "who should see this button?" questions during development.',
-            zh: '再用行為矩陣定義 4 種角色在每個版型上能看到、能操作什麼，開發時「這顆按鈕誰看得到？」這類問題就不再出現。',
+            en: 'Then I made a role-permission matrix: for each of the 4 roles, what they can see and what they can click on every layout type. Developers had a clear reference and stopped asking who should see which button.',
+            zh: '接著做了一張角色權限矩陣，列出 4 種角色在每種版型上看得到什麼、能按什麼。開發時有依據，不用一直回頭問「這顆按鈕誰看得到」。',
           },
         ],
       },
@@ -71,12 +69,12 @@ export const PROJECTS: Project[] = [
         heading: { en: 'A calm, functional visual language', zh: '安靜、實用的視覺語言' },
         body: [
           {
-            en: 'A flat blue colour system with no gradients. Red, amber and green are reserved strictly for status, so an alert always means something.',
-            zh: '扁平的藍色系，不用漸層。紅、黃、綠只留給狀態使用，所以每次出現警示，都代表真的有事。',
+            en: 'The whole platform uses flat blues with no gradients. Red, amber and green only ever appear as status colours, so when you see one, you know something needs attention.',
+            zh: '整體用扁平的藍色系，不用漸層。紅、黃、綠只用在狀態提示，平常不會出現，所以一看到就知道有事要處理。',
           },
           {
-            en: 'Tokens are organised in three layers (primitive, semantic, component), so a brand change touches one file, not hundreds.',
-            zh: 'Token 分成三層（原始值、語意、元件），品牌要調整時只改一個檔案，不用改幾百個地方。',
+            en: 'Colours and styles are organised as design tokens in two layers: the raw palette, and names that say what each colour is for, like primary or warning. Changing the brand colour means editing one line.',
+            zh: '顏色和樣式整理成 Design Token，分兩層：一層是色票，一層是用途，例如「主色」「警示色」。要換品牌色時，改一個地方就好。',
           },
         ],
       },
@@ -93,8 +91,8 @@ export const PROJECTS: Project[] = [
       zh: '物流控股集團 · 企業與投資人關係網站',
     },
     summary: {
-      en: 'The group\'s public website, covering services, ESG, investor relations and news. I migrated 63 hand-coded HTML pages into an Angular app with server-side prerendering, using an AI-assisted, phase-by-phase workflow I designed. The build was finished but had not gone live when I left.',
-      zh: '集團的對外官網，包含服務、ESG、投資人關係與最新消息。我把 63 頁手刻 HTML 搬進有預先渲染的 Angular 專案，過程使用我自己設計的 AI 分階段工作流。我離職時已經完成，但尚未上線。',
+      en: 'The group\'s public website: services, ESG, investor relations and news. The company\'s designer built 63 HTML pages, and I turned them into Angular one page at a time with an AI workflow I designed. It was done before I left, just not launched yet.',
+      zh: '集團的對外官網，包含服務、ESG、投資人關係與最新消息。公司設計師做好了 63 頁 HTML，我用自己設計的 AI 工作流，把它們一頁頁轉成 Angular。離職前已經做完，只是還沒上線。',
     },
     stack: ['Angular 20', 'SSR / prerender', 'PrimeNG', 'Tailwind CSS v4', 'SCSS', 'Claude Code'],
     media: [
@@ -129,8 +127,8 @@ export const PROJECTS: Project[] = [
         heading: { en: 'The brief', zh: '任務' },
         body: [
           {
-            en: 'The company\'s designer handed over a finished, approved site as 63 static HTML pages. My job was to turn it into an Angular app, with standalone components and server-side prerendering, without losing any of its layout or animation detail.',
-            zh: '公司設計師交付了已經定稿的網站，共 63 頁靜態 HTML。我的任務是把它轉成 Angular 架構（standalone component 加預先渲染），版面和動畫的細節一個都不能少。',
+            en: 'The designer handed me a finished, approved site: 63 static HTML pages. I had to turn it into Angular (standalone components plus prerendering), and the layout and animations had to match the original exactly.',
+            zh: '設計師交來已經定稿的網站，一共 63 頁靜態 HTML。我要把它轉成 Angular（standalone component 加預先渲染），而且版面和動畫都要跟原稿一模一樣。',
           },
         ],
       },
@@ -138,12 +136,12 @@ export const PROJECTS: Project[] = [
         heading: { en: 'How I ran it', zh: '我怎麼執行' },
         body: [
           {
-            en: 'I designed a Claude harness spec: written conventions for folders, components and routing, a DO-NOT-TOUCH list that kept the original HTML read-only, and a checkpoint at the start of every phase.',
-            zh: '我設計了一套 Claude harness 規格書：資料夾、元件與路由的規範，一份「不准動」清單讓原始 HTML 保持唯讀，每個階段開始前都有檢查點。',
+            en: 'I designed a Claude harness spec. It spells out where folders, components and routes go; a DO-NOT-TOUCH list keeps the AI from editing the original HTML; and every phase starts with a checkpoint.',
+            zh: '我設計了一套 Claude harness 規格書，寫清楚資料夾、元件和路由要怎麼放；另外列了一份「不准動」清單，讓 AI 不會改到原始 HTML；每個階段開始前，都要先過一次檢查點。',
           },
           {
-            en: 'Each phase had to pass three gates before moving on: a clean build, every route reachable, and a side-by-side visual check against the original HTML. Every phase ended with its own commit and a DEVLOG entry.',
-            zh: '每個階段都要通過三道關卡才能往下走：build 成功、每條路由都能開、和原始 HTML 並排比對畫面。每個階段結束都有獨立的 commit 和 DEVLOG 紀錄。',
+            en: 'Each phase had to pass three gates before moving on: a clean build, every route reachable, and a side-by-side visual check against the original HTML. After each phase, I made a commit and wrote a DEVLOG entry.',
+            zh: '每個階段都要通過三道關卡才能往下走：build 成功、每條路由都能開、和原始 HTML 並排比對畫面。每做完一個階段，就 commit 一次、寫一則 DEVLOG。',
           },
         ],
       },
@@ -160,8 +158,8 @@ export const PROJECTS: Project[] = [
       zh: '物流集團 · 曼谷年度合作夥伴大會',
     },
     summary: {
-      en: 'A mobile-first web app for an international partner conference. I taught myself Angular in two weeks, then built the whole front-end on my own in about a month.',
-      zh: '為國際合作夥伴大會做的手機優先網頁 App。我用兩週自學 Angular，接著在大約一個月內獨立完成整個前端。',
+      en: 'A mobile web app for an international partner conference. I spent two weeks teaching myself Angular, then built the front-end by myself in about a month.',
+      zh: '這是一場國際合作夥伴大會用的手機網頁 App。我花兩週自學 Angular，再用大約一個月，一個人把前端做完。',
     },
     stack: ['Angular', 'TypeScript', 'PrimeNG', 'Tailwind CSS', 'Swiper'],
     media: [
@@ -203,8 +201,8 @@ export const PROJECTS: Project[] = [
             zh: '可以左右滑動切換日期的議程，每個場次都有詳情頁，列出地點、時間、廳別、講者和桌號。',
           },
           {
-            en: 'Route guards for signed-in pages and a mobile-first layout built with PrimeNG and Tailwind CSS.',
-            zh: '登入後的頁面有 route guard 保護，版面以手機優先，使用 PrimeNG 和 Tailwind CSS。',
+            en: 'You can\'t reach the agenda without signing in; a route guard handles that. The layout was designed for phones first, with PrimeNG components and Tailwind CSS styling.',
+            zh: '沒登入就進不了議程頁，這是用 route guard 擋的。版面先為手機設計，元件用 PrimeNG，樣式用 Tailwind CSS。',
           },
         ],
       },
@@ -212,8 +210,8 @@ export const PROJECTS: Project[] = [
         heading: { en: 'What I learned', zh: '我學到的事' },
         body: [
           {
-            en: 'Shipping a real product was the fastest way to actually understand Angular: built-in control flow like @if, the forms API, passing data between components with @Input and @Output, and handling async data with RxJS.',
-            zh: '用一個真的要上線的產品來學，是理解 Angular 最快的方式：@if 這類內建流程控制、表單 API、元件之間用 @Input 和 @Output 傳資料，以及用 RxJS 處理非同步資料。',
+            en: 'Building something that really had to launch forced me to understand Angular fast: built-in control flow like @if, the forms API, passing data between components with @Input and @Output, and handling async data with RxJS.',
+            zh: '做一個真的要上線的產品，逼著我很快搞懂 Angular：@if 這類內建流程控制、表單 API、元件之間用 @Input 和 @Output 傳資料，還有用 RxJS 處理非同步資料。',
           },
         ],
       },
@@ -253,8 +251,8 @@ export const PROJECTS: Project[] = [
         heading: { en: 'The idea', zh: '概念' },
         body: [
           {
-            en: 'Travelers want someone who knows the city. Locals enjoy showing it. Datebook connects the two for a short, real meetup instead of endless swiping.',
-            zh: '旅人想認識懂這座城市的人，在地人也樂意帶路。Datebook 讓雙方約一次短暫、真實的見面，而不是無止盡地滑卡片。',
+            en: 'Travelers want someone who knows the city. Locals enjoy showing it. Datebook gets them to meet up for a coffee or a walk, without the endless swiping.',
+            zh: '旅人想認識懂這座城市的人，在地人也樂意帶路。Datebook 讓雙方約出來見一面，喝杯咖啡或走一走，不用一直滑卡片。',
           },
         ],
       },
@@ -266,8 +264,8 @@ export const PROJECTS: Project[] = [
             zh: '和陌生人見面需要信任，所以我把它放進流程裡：每個帳號都要臉部驗證，個人頁一定看得到評分和見面次數，見面時雙方再用 4 位數密碼互相確認。',
           },
           {
-            en: 'A credit system rewards meetups between people from different cities instead of money changing hands, which keeps the community honest.',
-            zh: '用點數制度取代金錢交易，只有不同城市的人見面才能獲得點數，讓社群保持真誠。',
+            en: 'Credits replace money, and you only earn them by meeting someone from a different city.',
+            zh: '用點數取代金錢交易，而且只有跟不同城市的人見面，才拿得到點數。',
           },
         ],
       },
@@ -275,8 +273,8 @@ export const PROJECTS: Project[] = [
         heading: { en: 'Visual language', zh: '視覺語言' },
         body: [
           {
-            en: 'A bold black-and-white layout with a single lime accent, big editorial headings and photo-first cards, so faces and places do the talking.',
-            zh: '大膽的黑白版面，只用一個萊姆綠點綴，搭配雜誌感的大標題和以照片為主的卡片，讓人和地方自己說話。',
+            en: 'Mostly black and white with a single lime accent and big editorial headings. Cards lead with photos, so the first thing you see is people and places.',
+            zh: '以黑白為主，只用一個萊姆綠點綴，配上雜誌感的大標題。卡片以照片為主，打開第一眼先看到人和地方。',
           },
         ],
       },
@@ -334,7 +332,7 @@ export const PROJECTS: Project[] = [
       {
         heading: { en: 'What\'s next', zh: '下一步' },
         body: [
-          { en: 'Polishing the UI and preparing an open-source release on GitHub.', zh: '持續打磨介面，準備在 GitHub 開源。' },
+          { en: 'Still refining the UI; it will be open-sourced on GitHub.', zh: '還在調整介面，之後會放上 GitHub 開源。' },
         ],
       },
     ],

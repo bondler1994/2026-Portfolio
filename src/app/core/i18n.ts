@@ -63,7 +63,7 @@ const UI = {
   'detail.back': { en: '← Back to work', zh: '← 回到作品' },
 
   'contact.eyebrow': { en: 'Contact', zh: '聯絡' },
-  'contact.title': { en: 'Let\'s build something calm.', zh: '一起做點清楚好用的東西。' },
+  'contact.title': { en: 'Hiring or have a project? Let\'s talk.', zh: '有職缺或案子，歡迎找我聊。' },
   'contact.lede': {
     en: 'Open to front-end and design-engineer roles, remote or in Taipei, and to freelance projects.',
     zh: '正在尋找前端或設計工程師的職缺（遠端或台北），也接案。',
