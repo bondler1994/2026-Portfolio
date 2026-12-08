@@ -20,8 +20,8 @@
               <span class="label tl__period">{{ e.period }}</span>
               <i class="tl__dot" aria-hidden="true"></i>
               <div class="tl__body">
-                <h3 class="tl__org">{{ i18n.tr(e.org) }}</h3>
-                <p class="label tl__role">{{ i18n.tr(e.role) }} · {{ i18n.tr(e.place) }}</p>
+                <h3 class="tl__org">{{ i18n.tr(e.role) }}</h3>
+                <p class="label tl__role">{{ i18n.tr(e.org) }} · {{ i18n.tr(e.place) }}</p>
                 <ul class="tl__points">
                   @for (pt of e.points; track $index) {
                     <li>{{ i18n.tr(pt) }}</li>

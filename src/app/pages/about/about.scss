@@ -71,8 +71,8 @@
 .tl__period { padding-top: .45rem; opacity: .8; }
 .tl__dot { width: var(--dot); height: var(--dot); margin-top: .45rem; border-radius: 50%; background: var(--fg); position: relative; z-index: 1; }
 .tl__body { display: grid; gap: .5rem; }
-.tl__org { font-size: clamp(1.5rem, 2.4vw, 2.3rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
-.tl__role { opacity: .7; }
+.tl__org { font-size: clamp(1.35rem, 2.1vw, 2rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+.tl__role { opacity: .8; font-size: .8rem; }
 .tl__points {
   display: grid; gap: .4rem; margin-top: .5rem; max-width: 44rem; font-size: clamp(1rem, 1.3vw, 1.15rem);
   li { padding-left: 1rem; position: relative; }
