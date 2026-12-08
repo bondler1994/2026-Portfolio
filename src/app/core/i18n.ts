@@ -35,8 +35,8 @@ const UI = {
   'about.eyebrow': { en: 'About', zh: '關於我' },
   'about.title': { en: 'Designer by training, engineer by obsession.', zh: '學設計出身，後來迷上寫程式。' },
   'about.lede': {
-    en: 'I\'m Watson, a front-end engineer in Taipei who also does UI/UX. There\'s always a gap between a design file and working code. I care about that gap, and I like owning both sides. Outside work, I help run a fitness group and keep learning new things.',
-    zh: '我是 Watson，在台北做前端，也做 UI/UX 設計。設計稿跟程式碼之間常常有一段落差，我在意這段，也喜歡兩邊都自己來。工作之外，我跟夥伴一起經營運動社群，也一直在學新東西。',
+    en: "I'm Watson, a front-end engineer in Taipei with a design background. I turn Figma designs into clean, component-based Angular interfaces, and I use AI to ship faster. Because I own both the design and the code, what gets built matches what was designed. Outside work, I co-run a fitness community and keep learning.",
+    zh: '我是 Watson，台北的前端工程師，設計出身。我擅長把 Figma 設計稿做成乾淨、元件化的 Angular 介面，也會用 AI 加快開發。設計和程式都自己來，做出來的成品就會跟設計稿一致。工作之外，我跟夥伴一起經營運動社群，也一直在學新東西。',
   },
   'about.experience': { en: 'Experience', zh: '工作經歷' },
   'about.education': { en: 'Education', zh: '學歷' },

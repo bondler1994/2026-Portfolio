@@ -410,8 +410,8 @@ export const OTHER_WORK: OtherWork[] = [
   {
     title: 'T3CO Website',
     note: {
-      en: 'Coworking-space website (ASP.NET MVC). Took over maintenance and shipped updates with the marketing team; new customers grew 20% month over month in that period',
-      zh: '共享辦公空間官網（ASP.NET MVC）：接手維護，配合行銷團隊改版，期間新客戶月增 20%',
+      en: 'Coworking-space website (ASP.NET Core MVC). Took it over and worked with marketing on new contact options, promotions and blog posts; new customers grew 20% month over month within two months',
+      zh: '共享辦公空間官網（ASP.NET Core MVC）：接手維護，跟行銷團隊一起上架聯絡管道、廣告和 Blog，2 個月內新客數每月成長 20%',
     },
     year: '2025 – 2026',
   },
